@@ -56,3 +56,4 @@ www.amiljmalik.com canonical; apex redirects to www. 301s from old Squarespace p
 - Pause, step index, Close and Esc throughout. Reduced motion gets still frames.
 - Goes live together with the milestone 3 pages.
 - Prototype: https://claude.ai/artifact/LmUjzbH1zfA6XjuHbFYBWp
+- Example decision (3 Dec 2026): "Go ahead with this company, or look closer?" so it covers lending, insurance, investment, wealth and funds, not only underwriting. Step 1 adds "Lenders, insurers, investors and wealth managers all make this call." All five steps stay (about 40s, stated up front). The milestone 4 demo should use the same example.
