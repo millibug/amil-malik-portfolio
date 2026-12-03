@@ -1,5 +1,6 @@
 // tokens/tokens.json -> src/styles/tokens.css. Paper theme is the default; [data-theme="ink"] flips colours.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+mkdirSync('src/styles', { recursive: true });
 const t = JSON.parse(readFileSync('tokens/tokens.json', 'utf8'));
 const [first, second] = t.color.themes.map((x) => x.id);
 const val = (v, th) => (typeof v === 'string' ? v : v[th] ?? v[first]);
