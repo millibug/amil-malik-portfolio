@@ -1,0 +1,3 @@
+.why-note { display: grid; gap: var(--space-1); color: var(--cue-text); max-width: 56ch; }
+.why-note p { margin: 0; }
+.why-note-label { text-transform: uppercase; }

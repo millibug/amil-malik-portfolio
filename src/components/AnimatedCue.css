@@ -1,0 +1,21 @@
+.animated-cue { display: grid; align-items: center; max-width: 720px; color: var(--text); border-radius: var(--radius-l); }
+.animated-cue > * { grid-area: 1 / 1; min-width: 0; }
+.animated-cue-headline { margin: 0; max-width: 16ch; font-family: var(--font-sans); font-weight: 500; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
+@media (min-width: 768px) { .animated-cue-headline { font-size: 56px; line-height: 60px; } }
+/* Same query as DESKTOP in AnimatedCue.tsx: reserve the height so nothing jumps. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) { .animated-cue { min-height: 240px; } }
+.animated-cue:focus-visible { outline: 2px solid var(--cue); outline-offset: 8px; }
+.animated-cue-headline, .animated-cue-clarity, .animated-cue-flood span { transition: opacity 200ms ease; }
+.animated-cue[data-phase]:not([data-phase='rest']) .animated-cue-headline { opacity: 0; pointer-events: none; }
+.animated-cue-flood { display: flex; flex-wrap: wrap; align-content: center; gap: var(--space-3) var(--space-4); overflow: hidden; max-height: 240px; color: var(--text-muted); pointer-events: none; }
+.animated-cue-flood span { opacity: 0; white-space: nowrap; }
+.animated-cue[data-phase='flood'] .animated-cue-flood span { opacity: 1; }
+.animated-cue-clarity { display: grid; gap: var(--space-2); justify-items: start; visibility: hidden; opacity: 0; pointer-events: none; }
+.animated-cue-clarity p { margin: 0; }
+.animated-cue-clarity .label { color: var(--text-muted); text-transform: uppercase; }
+.animated-cue-line { color: var(--text-secondary); }
+.animated-cue-clarity a { color: var(--cue-text); }
+.animated-cue-clarity a:focus-visible { outline: 2px solid var(--cue); outline-offset: 2px; }
+.animated-cue[data-phase='flood'] .animated-cue-clarity { visibility: visible; }
+.animated-cue[data-phase='clarity'] .animated-cue-clarity { visibility: visible; opacity: 1; pointer-events: auto; }
+.animated-cue[data-reduced] .animated-cue-headline, .animated-cue[data-reduced] .animated-cue-clarity { transition-duration: 300ms; }

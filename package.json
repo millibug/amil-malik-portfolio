@@ -5,19 +5,26 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "dev": "npm run tokens && astro dev",
-    "build": "npm run tokens && astro build",
+    "storybook": "npm run tokens && storybook dev -p 6006",
+    "build": "npm run tokens && astro build && storybook build -o dist/design-system --quiet && rm -rf dist/design-system/work dist/design-system/_headers",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
     "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/react-vite": "^11.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "storybook": "^11.0.2",
     "typescript": "^7.0.2",
+    "vite": "^8.4.1",
     "wrangler": "^4.170.0"
   }
 }

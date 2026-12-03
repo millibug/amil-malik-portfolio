@@ -3,3 +3,4 @@ dist/
 .astro/
 .wrangler/
 src/styles/tokens.css
+storybook-static/

@@ -1,0 +1,11 @@
+.case-card { position: relative; display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4); background: var(--surface); color: var(--text); border: 1px solid var(--rule); border-radius: var(--radius-l); }
+.case-card h3, .case-card p { margin: 0; }
+.case-card h3 a { color: inherit; text-decoration: none; }
+.case-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-l); }
+.case-card h3 a:focus-visible { outline: none; }
+.case-card h3 a:focus-visible::after { outline: 2px solid var(--cue); outline-offset: 2px; }
+.case-card:has(h3 a):hover { border-color: var(--text-muted); }
+.case-card-well { padding: var(--space-2); background: var(--surface-sunken); border-radius: var(--radius-s); }
+.case-card-well img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--radius-s); }
+.case-card-dropped { color: var(--text-muted); }
+@media (min-width: 768px) { .case-card { padding: var(--space-6); } }

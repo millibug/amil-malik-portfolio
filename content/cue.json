@@ -1,0 +1,10 @@
+{
+  "groupLabel": "Headline. Focus it to see an example decision.",
+  "fragments": ["Approve or refer?", "Which account is the real one?", "Is this report current?", "14 tabs open", "22 fields to check", "Unread: 40-page PDF"],
+  "eyebrow": "[ One decision ]",
+  "question": "Approve or refer?",
+  "evidence": "The auditor doubts it can keep trading",
+  "evidenceCueWord": "doubts",
+  "line": "Everything else falls away. That's the job.",
+  "link": { "label": "Try it yourself (40 secs)", "href": "/demo" }
+}

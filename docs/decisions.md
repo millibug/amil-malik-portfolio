@@ -8,10 +8,10 @@ Read before building. Change only when Amil agrees.
 - No role switcher on the home page. Tailoring happens only on /for/<company> briefs (noindex).
 
 ## Home page
-1. Fit strip above the fold: name, title (same as CV), sector, London, available now, Download CV, Book 20 mins.
+1. Fit strip above the fold: name, title (same as CV), sector, London, available now, Download CV. No booking link: people email or call.
 2. Hero headline with the animated Cue (below).
 3. Demo invite, skippable.
-4. Decision cards, in order: Kernel duplicate-merge build (built myself, live, 3 hrs), Smartbricks/Kestrel build (built myself, design system, 3.5 hrs), underwriting workbench / Launchpad (shipped, led a team). Tags describe evidence: Built myself, Shipped, Led a team.
+4. Decision cards, in order: Kernel duplicate-merge build (built myself, live, 3 hrs), Smartbricks/Kestrel build (built myself, design system, 3.5 hrs), underwriting workbench / Launchpad (shipped, led a team). Tags describe evidence: Built myself, Shipped, Led a team. Card cue words are italic only; the one highlight on home is in the headline.
 5. More work row: Insight Analysis App, Wordings Analysis Tool. Things I'm building: Ready in 3, design harness, later-life admin.
 6. How I built this: reader personas, synthetic CTA findings labelled untested, three directions dropped and why, funnel results after launch.
 
@@ -19,8 +19,9 @@ Read before building. Change only when Amil agrees.
 Decision and stakes, then outcome up top. "My part" box (role, team, what I decided). Real screens full width with detail notes. Expert cue. Options chosen and dropped. What didn't work. What I'd ask you. Human vs AI split stated.
 
 ## Animated Cue (hero)
-- Trigger: hover (desktop), tap (phone, small "tap" hint), keyboard focus.
-- Sequence (~2s total): flood of grey mono decision fragments (generic FS questions, e.g. "Approve or refer?", "Which account is the real one?", "Is this report current?", "14 tabs open", "22 fields to check", "Unread: 40-page PDF") → clarity frame: "[ ONE DECISION ] Approve or refer?" with the cue "The auditor doubts it can keep trading" highlighted, line "Everything else falls away. That's the job." and link "Try it yourself (40 secs)" → returns to rest. Leaving cancels.
+- Desktop only (768px and up, with a mouse or trackpad). Phones and tablets get the static headline, no animation.
+- Trigger: hover or keyboard focus.
+- Sequence (~2s total): flood of grey mono decision fragments (generic FS questions, e.g. "Approve or refer?", "Which account is the real one?", "Is this report current?", "14 tabs open", "22 fields to check", "Unread: 40-page PDF") → clarity frame (highlight on "doubts" only): "[ ONE DECISION ] Approve or refer?" with the cue "The auditor doubts it can keep trading" highlighted, line "Everything else falls away. That's the job." and link "Try it yourself (40 secs)" and holds until the pointer or focus leaves, or Esc. Flood lasts about 1.2s.
 - Fit strip stays visible throughout. prefers-reduced-motion: simple fade, no flood. Only motion on the page.
 
 ## Demo: "Approve this business customer, or refer for review?"
@@ -30,7 +31,10 @@ Decision and stakes, then outcome up top. "My part" box (role, team, what I deci
 - All data fictional and labelled. Live visitor averages added after launch (Cloudflare D1).
 
 ## Tracking
-Free analytics connector (mcp analytics). Events: first-screen exit, first card opened, cue played, demo started/finished, live build click, CV download, call booked. Every shared link carries ?src= (li-profile, li-post-<date>, cv-<company>).
+Free analytics connector (mcp analytics). Events: first-screen exit, first card opened, cue played, demo started/finished, live build click, CV download. Every shared link carries ?src= (li-profile, li-post-<date>, cv-<company>).
+
+## Design system
+Storybook is built into the site at /design-system, noindex.
 
 ## Launch
 www.amiljmalik.com canonical; apex redirects to www. 301s from old Squarespace paths: /launchpad, /summariser, /summariser-1, /analyser, /decision-insights, /experience-futures, /data-driven-design, /things-im-building, /home, /home-1, /launchpad-1. Domain moves Squarespace → Cloudflare Registrar after the site is live.

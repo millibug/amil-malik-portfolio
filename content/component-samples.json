@@ -1,0 +1,17 @@
+{
+  "kernel": {
+    "evidence": { "index": "Case 01", "facts": ["RevOps data", "Built myself · 3 hrs"] },
+    "title": "Which merges are safe to bulk-approve?",
+    "cueWord": "safe",
+    "image": { "src": "/images/duplicate-resolution-queue.png", "alt": "Duplicate resolution queue: suggested account merges waiting for review" },
+    "chose": "gate bulk approval on confidence",
+    "dropped": "risk tier alone",
+    "why": "A wrong merge can move someone's pipeline to the wrong owner.",
+    "href": "/work/duplicate-resolution/"
+  },
+  "underwriting": {
+    "index": "Case 03",
+    "facts": ["Insurance underwriting", "Shipped", "Led a team"],
+    "outcome": "3 hrs → 15 min per document"
+  }
+}

@@ -1,0 +1,8 @@
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+.sb-canvas { box-sizing: border-box; min-height: 100vh; padding: var(--space-6); background: var(--bg); color: var(--text); }
+.sb-narrow { max-width: 520px; }
+.sb-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.sb-grid p { margin: 0; }
+.sb-swatch { height: 56px; border: 1px solid var(--rule); border-radius: var(--radius-s); margin-bottom: var(--space-2); }
+.sb-stack { display: grid; gap: var(--space-6); }
+.sb-muted { color: var(--text-muted); }
