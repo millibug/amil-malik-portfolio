@@ -44,7 +44,6 @@ const links = [
   { label: 'GitHub', href: site.contact.github },
   ...(cv ? [{ label: cv.label, href: cv.href }] : []),
 ];
-const content = { ...cue, link: site.demoLive ? cue.link : undefined };
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: identity.name, jobTitle: identity.title, url: Astro.site?.href,
   address: { '@type': 'PostalAddress', addressLocality: identity.location }, sameAs: [site.contact.linkedin, site.contact.github], knowsAbout: site.knowsAbout,
@@ -53,14 +52,14 @@ const jsonLd = {
 <Base title={doc.meta.title} description={doc.meta.description} jsonLd={jsonLd}>
   <FitStrip {...identity} cv={cv} />
   <div class="hero">
-    <AnimatedCue client:media="(min-width: 768px) and (hover: hover) and (pointer: fine)" headline={identity.headline} cueWord={identity.cueWord} content={content} />
+    <AnimatedCue client:media="(min-width: 768px) and (hover: hover) and (pointer: fine)" headline={identity.headline} cueWord={identity.cueWord} name={identity.name} title={identity.title} cv={cv} content={cue} />
     <p class="body hero-sector">{sector}</p>
   </div>
   {site.demoLive && (
     <section class="panel stack">
       <h2 class="title">{demo.text.match(/^### (.+)$/m)?.[1]}</h2>
       <p class="body">{demo.text.split('\n')[1]}</p>
-      <p class="link-row body"><a href={cue.link.href}>{cue.link.label}</a><a href="#work">Skip to the work</a></p>
+      <p class="link-row body"><a href="/demo">{demo.text.match(/^- (.+)$/m)?.[1]}</a><a href="#work">Skip to the work</a></p>
     </section>
   )}
   <section id="work" class="stack">

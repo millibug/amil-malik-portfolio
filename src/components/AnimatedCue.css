@@ -1,21 +1,76 @@
-.animated-cue { display: grid; align-items: center; max-width: 720px; color: var(--text); border-radius: var(--radius-l); }
-.animated-cue > * { grid-area: 1 / 1; min-width: 0; }
+.animated-cue { position: relative; display: grid; gap: var(--space-3); max-width: 760px; color: var(--text); }
 .animated-cue-headline { margin: 0; max-width: 16ch; font-family: var(--font-sans); font-weight: 500; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
 @media (min-width: 768px) { .animated-cue-headline { font-size: 56px; line-height: 60px; } }
-/* Same query as DESKTOP in AnimatedCue.tsx: reserve the height so nothing jumps. */
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) { .animated-cue { min-height: 240px; } }
-.animated-cue:focus-visible { outline: 2px solid var(--cue); outline-offset: 8px; }
-.animated-cue-headline, .animated-cue-clarity, .animated-cue-flood span { transition: opacity 200ms ease; }
-.animated-cue[data-phase]:not([data-phase='rest']) .animated-cue-headline { opacity: 0; pointer-events: none; }
-.animated-cue-flood { display: flex; flex-wrap: wrap; align-content: center; gap: var(--space-3) var(--space-4); overflow: hidden; max-height: 240px; color: var(--text-muted); pointer-events: none; }
-.animated-cue-flood span { opacity: 0; white-space: nowrap; }
-.animated-cue[data-phase='flood'] .animated-cue-flood span { opacity: 1; }
-.animated-cue-clarity { display: grid; gap: var(--space-2); justify-items: start; visibility: hidden; opacity: 0; pointer-events: none; }
-.animated-cue-clarity p { margin: 0; }
-.animated-cue-clarity .label { color: var(--text-muted); text-transform: uppercase; }
-.animated-cue-line { color: var(--text-secondary); }
-.animated-cue-clarity a { color: var(--cue-text); }
-.animated-cue-clarity a:focus-visible { outline: 2px solid var(--cue); outline-offset: 2px; }
-.animated-cue[data-phase='flood'] .animated-cue-clarity { visibility: visible; }
-.animated-cue[data-phase='clarity'] .animated-cue-clarity { visibility: visible; opacity: 1; pointer-events: auto; }
-.animated-cue[data-reduced] .animated-cue-headline, .animated-cue[data-reduced] .animated-cue-clarity { transition-duration: 300ms; }
+.animated-cue-trigger { cursor: default; border-radius: 2px; }
+.animated-cue-trigger:focus-visible { outline: 2px solid var(--cue); outline-offset: 4px; }
+.animated-cue-hint { margin: 0; color: var(--text-muted); text-transform: uppercase; opacity: 0; transition: opacity 300ms ease; }
+.animated-cue-hint.on, .animated-cue-trigger:focus-visible ~ .animated-cue-hint, .animated-cue:focus-within .animated-cue-hint { opacity: 1; }
+
+/* The full-window story. Idle: invisible and inert. Noise: dims the page, lets the pointer through. Clarity: covers it. */
+.story { position: fixed; inset: 0; z-index: 50; pointer-events: none; color: var(--text); font-family: var(--font-sans); background: rgb(11 11 12 / 0); transition: background 3.5s ease; outline: none; }
+.story[data-phase='idle'] { visibility: hidden; transition: background 0.5s ease, visibility 0s 0.6s; }
+.story[data-phase='noise'], .story[data-phase='still'] { background: rgb(11 11 12 / 0.6); }
+.story[data-phase='clarity'] { background: var(--bg); pointer-events: auto; transition: background 0.9s ease; }
+html.story-open { overflow: hidden; }
+
+.story-noise { position: absolute; inset: 0; overflow: hidden; transition: opacity 0.6s ease; }
+.story[data-phase='still'] .story-noise { opacity: 0.45; }
+.story[data-phase='clarity'] .story-noise, .story[data-phase='idle'] .story-noise { opacity: 0; }
+.story-noise span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; animation: story-in 0.6s ease forwards; }
+.story-noise .m { font: 400 12px/1 var(--font-mono); --o: 0.28; }
+.story-noise .s { font-size: 15px; --o: 0.45; }
+.story-noise .l { font-size: 22px; --o: 0.7; }
+@keyframes story-in { to { opacity: var(--o); } }
+
+.story-pause { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 28px max(120px, 8vw); background: var(--bg); font-size: 28px; letter-spacing: -0.015em; opacity: 0; transition: opacity 0.5s ease; }
+.story[data-phase='still'] .story-pause { opacity: 1; }
+
+.story-stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; opacity: 0; transition: opacity 0.6s ease; }
+.story[data-phase='clarity'] .story-stage { opacity: 1; }
+.story-strip { position: absolute; left: 120px; top: 36px; width: 1040px; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-l); }
+.story-strip a { color: var(--text); text-transform: uppercase; padding: 12px 0; }
+.story-controls { position: absolute; right: 120px; top: 132px; display: flex; gap: 28px; }
+.story button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.story-controls button { padding: 8px 0; text-transform: uppercase; }
+.story button:focus-visible, .story a:focus-visible { outline: 2px solid var(--cue); outline-offset: 3px; }
+
+.story-dots i { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--text); opacity: 0; transition: transform 1.2s cubic-bezier(.2,.7,.1,1), opacity 0.9s ease, background 0.5s, box-shadow 0.5s; }
+.story-dots i.hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
+.story-dots.now i { transition: none; }
+
+.story-scene { position: absolute; inset: 0; }
+.story-scene .it { position: absolute; white-space: nowrap; opacity: 0; animation: story-up 0.8s cubic-bezier(.2,.7,.1,1) forwards; }
+@keyframes story-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.story-scene .ln { position: absolute; height: 1px; background: var(--rule); transform-origin: left; transform: scaleX(0); animation: story-draw 1.1s cubic-bezier(.2,.7,.1,1) forwards; }
+.story-scene .ln.strong { background: var(--text); }
+@keyframes story-draw { to { transform: scaleX(1); } }
+.story-scene .nd { position: absolute; border-radius: 50%; background: var(--text-secondary); opacity: 0; animation: story-up 0.6s ease forwards; }
+.story-scene .nd.strong { background: var(--text); }
+.story-scene .lead { font-size: 18px; color: var(--text-secondary); }
+.story-scene .q { font-size: 46px; font-weight: 500; letter-spacing: -0.025em; }
+.story-scene .xl { font-size: 34px; letter-spacing: -0.02em; }
+.story-scene .l { font-size: 26px; letter-spacing: -0.01em; }
+.story-scene .m { font-size: 22px; }
+.story-scene .secondary { color: var(--text-secondary); }
+.story-scene .muted { color: var(--text-muted); }
+.story-scene .label { text-transform: uppercase; }
+.story-scene .tag { background: var(--cue-mark); padding: 2px 10px; border-radius: 2px; }
+.story-scene .layer { font-size: 15px; color: var(--text-secondary); padding: 10px 0; margin-right: 64px; }
+.story-scene .layer[aria-expanded='true'] { color: var(--text); }
+.story-scene .layer-text { white-space: normal; font-size: 16px; line-height: 1.55; color: var(--text-secondary); max-width: 900px; }
+.story-scene .choice { width: 150px; height: 44px; margin-right: 12px; border: 1px solid var(--text); border-radius: var(--radius-m); }
+.story-scene .choice[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.story-scene .saved { margin-left: 16px; font-size: 15px; }
+.story-scene a { color: var(--cue-text); font-size: 18px; text-underline-offset: 3px; }
+
+.story-index { position: absolute; left: 120px; top: 716px; display: flex; gap: 16px; }
+.story-index button { position: relative; width: 196px; padding: 12px 0 6px; border-top: 1px solid var(--rule); text-align: left; color: var(--text-muted); }
+.story-index i { position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--text); }
+.story-index button.current { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .story, .story *, .animated-cue-hint { transition: none !important; animation: none !important; }
+  .story-scene .it, .story-scene .nd, .story-noise span { opacity: 1; }
+  .story-noise span { opacity: var(--o); }
+  .story-scene .ln { transform: none; }
+}
