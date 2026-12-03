@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { FitStrip } from '../../components/FitStrip';
+import { Title } from '../../components/Title';
+import Blocks from '../../components/Blocks.astro';
+import { load, blocks, inline } from '../../lib/content';
+import { cv } from '../../lib/cv';
+import site from '../../../content/site.json';
+import identity from '../../../content/identity.json';
+
+/** One Markdown file in content/briefs/ makes one brief. Never indexed. */
+export function getStaticPaths() {
+  const files = import.meta.glob('../../../content/briefs/*.md');
+  return Object.keys(files).map((f) => ({ params: { company: f.split('/').pop()!.replace('.md', '') } }));
+}
+const { company } = Astro.params;
+const doc = load(`briefs/${company}`);
+const cases = doc.meta.cases.split(',').map((s) => load(`work/${s.trim()}`));
+---
+<Base title={`${site.nav.forCompany} ${doc.meta.company}: ${identity.name}`} description={doc.meta.description} noindex>
+  <FitStrip {...identity} cv={cv} src={`cv-${company}`} />
+  <article class="case brief">
+    <header class="stack">
+      <p class="label">[ {site.nav.forCompany} {doc.meta.company} ] {doc.meta.note}</p>
+      <Title text={doc.title} cueWord={doc.meta.cueWord} />
+    </header>
+    {doc.sections.map((s) => (
+      <section class="panel stack">
+        <h2 class="label">{s.name}</h2>
+        {s.name === 'Closest work' ? (
+          <ul class="brief-cases">
+            {cases.map((c, i) => {
+              const why = blocks(s.text).find((b) => b.type === 'list');
+              return <li><a class="title" href={c.meta.page}>{c.title}</a>{why?.type === 'list' && <p class="body" set:html={inline(why.items[i] ?? '')} />}</li>;
+            })}
+          </ul>
+        ) : <Blocks text={s.text} />}
+      </section>
+    ))}
+  </article>
+  <nav class="foot-nav body">
+    {site.contact.email && <a href={`mailto:${site.contact.email}`}>{site.nav.emailMe}</a>}
+    <a href="/">{site.nav.allWork} <span aria-hidden="true">→</span></a>
+  </nav>
+</Base>

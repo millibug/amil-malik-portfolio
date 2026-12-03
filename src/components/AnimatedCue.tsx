@@ -22,7 +22,7 @@ export type AnimatedCueProps = {
   headline: string; cueWord: string;
   content: {
     groupLabel: string; fragments: string[]; eyebrow: string; question: string;
-    evidence: string; evidenceCueWord: string; line: string; link: { label: string; href: string };
+    evidence: string; evidenceCueWord: string; line: string; link?: { label: string; href: string };
   };
   /** For Storybook: freeze a state, or force reduced motion. */
   preview?: Exclude<Phase, 'rest'>;
@@ -80,7 +80,7 @@ export function AnimatedCue({ headline, cueWord, content, preview, reducedMotion
         <p className="heading">{content.question}</p>
         <p className="body">{withCue(content.evidence, content.evidenceCueWord)}</p>
         <p className="body animated-cue-line">{content.line}</p>
-        <a className="body-s" href={content.link.href}>{content.link.label} <span aria-hidden="true">→</span></a>
+        {content.link && <a className="body-s" href={content.link.href}>{content.link.label} <span aria-hidden="true">→</span></a>}
       </div>
     </div>
   );

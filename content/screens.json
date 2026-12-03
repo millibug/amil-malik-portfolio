@@ -1,0 +1,53 @@
+{
+  "duplicate-merges": [
+    {
+      "src": "/screens/duplicate-merges-1.webp",
+      "crop": "/screens/duplicate-merges-1-crop.webp",
+      "width": 1920,
+      "height": 1200,
+      "card": "/screens/duplicate-merges-1-card.webp"
+    },
+    {
+      "src": "/screens/duplicate-merges-2.webp",
+      "crop": "/screens/duplicate-merges-2-crop.webp",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "src": "/screens/duplicate-merges-3.webp",
+      "crop": "/screens/duplicate-merges-3-crop.webp",
+      "width": 1920,
+      "height": 1200
+    }
+  ],
+  "project-kestrel": [
+    {
+      "src": "/screens/project-kestrel-1.webp",
+      "crop": "/screens/project-kestrel-1-crop.webp",
+      "width": 1920,
+      "height": 1200,
+      "card": "/screens/project-kestrel-1-card.webp"
+    },
+    {
+      "src": "/screens/project-kestrel-2.webp",
+      "crop": "/screens/project-kestrel-2-crop.webp",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "src": "/screens/project-kestrel-3.webp",
+      "crop": "/screens/project-kestrel-3-crop.webp",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "src": "/screens/project-kestrel-4.webp",
+      "crop": "/screens/project-kestrel-4-crop.webp",
+      "width": 1920,
+      "height": 1200
+    }
+  ],
+  "launchpad": [],
+  "insight-analysis": [],
+  "wordings": []
+}

@@ -1,0 +1,30 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/pages.css';
+
+type Props = { title: string; description: string; og?: string; noindex?: boolean; jsonLd?: object };
+const { title, description, og = 'home', noindex = false, jsonLd } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`/og/${og}.png`, Astro.site).href;
+---
+<!doctype html>
+<html lang="en-GB" data-theme="ink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <main class="page"><slot /></main>
+  </body>
+</html>

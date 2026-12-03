@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Blocks from './Blocks.astro';
+import { Title } from './Title';
+import { load, inline } from '../lib/content';
+import { cv } from '../lib/cv';
+import site from '../../content/site.json';
+
+type Props = { name: string };
+const { name } = Astro.props;
+const doc = load(name);
+---
+<Base title={doc.meta.title} description={doc.meta.description} og={name}>
+  <nav class="top-nav body-s">
+    <a href="/"><span aria-hidden="true">← </span>{site.nav.allWork}</a>
+    {cv && <a href={cv.href}>{cv.label} <span aria-hidden="true">→</span></a>}
+  </nav>
+  <article class="case">
+    <header class="stack measure">
+      <Title text={doc.title} cueWord={doc.meta.cueWord} />
+      {doc.intro.map((p) => <p class="body" set:html={inline(p)} />)}
+    </header>
+    {doc.sections.map((s) => <section class="stack text-section"><h2 class="heading">{s.name}</h2><Blocks text={s.text} /></section>)}
+  </article>
+  {site.contact.email && <nav class="foot-nav body"><a href={`mailto:${site.contact.email}`}>{site.nav.emailMe}</a></nav>}
+</Base>

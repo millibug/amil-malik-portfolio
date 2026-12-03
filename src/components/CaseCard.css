@@ -9,3 +9,6 @@
 .case-card-well img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--radius-s); }
 .case-card-dropped { color: var(--text-muted); }
 @media (min-width: 768px) { .case-card { padding: var(--space-6); } }
+.case-card-empty { display: grid; place-items: center; aspect-ratio: 16 / 10; color: var(--text-muted); text-transform: uppercase; }
+.case-card .case-card-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); pointer-events: none; }
+.case-card-links a { pointer-events: auto; display: inline-block; padding: var(--space-3) 0; color: var(--cue-text); }

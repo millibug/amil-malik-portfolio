@@ -1,0 +1,19 @@
+---
+import { blocks, inline } from '../lib/content';
+import site from '../../content/site.json';
+
+type Props = { text: string; live?: string };
+const { text, live } = Astro.props;
+---
+{blocks(text).map((b) => {
+  if (b.type === 'p') return <p class="body" set:html={inline(b.text)} />;
+  if (b.type === 'h') return <h3 class="title">{b.text}</h3>;
+  if (b.type === 'list') return <ul class="body">{b.items.map((i) => <li set:html={inline(i)} />)}</ul>;
+  if (b.type === 'live') return live && <a class="body link-block" href={live}>{site.nav.openLive} <span aria-hidden="true">→</span></a>;
+  return (
+    <table class="body-s options">
+      <thead><tr>{b.head.map((h) => <th class="label" scope="col">{h}</th>)}</tr></thead>
+      <tbody>{b.rows.map((r) => <tr>{r.map((c, i) => <td><span class="label cell-label" aria-hidden="true">{b.head[i]}</span><span class={b.head[i] === 'Dropped' && b.head[0] === 'Chose' ? 'dropped' : undefined} set:html={inline(c)} /></td>)}</tr>)}</tbody>
+    </table>
+  );
+})}

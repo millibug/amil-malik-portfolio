@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Blocks from './Blocks.astro';
+import Screens from './Screens.astro';
+import { Title } from './Title';
+import { EvidenceLine } from './EvidenceLine';
+import { WhyNote } from './WhyNote';
+import { load, section, evidence, plain } from '../lib/content';
+import { cv } from '../lib/cv';
+import site from '../../content/site.json';
+import identity from '../../content/identity.json';
+
+type Props = { slug: string };
+const { slug } = Astro.props;
+const doc = load(`work/${slug}`);
+const at = site.cases.findIndex((c) => c.slug === slug);
+const live = site.cases[at].live;
+const next = load(`work/${site.cases[(at + 1) % site.cases.length].slug}`);
+const lead = ['In plain English', 'The decision and the stakes', 'Outcome'];
+const part = section(doc, 'My part');
+const rest = doc.sections.filter((s) => !lead.includes(s.name) && s.name !== 'My part');
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: doc.title, description: doc.meta.description,
+  author: { '@type': 'Person', name: identity.name, jobTitle: identity.title, url: Astro.site?.href },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Base title={doc.meta.title} description={doc.meta.description} og={slug} jsonLd={jsonLd}>
+  <nav class="top-nav body-s">
+    <a href="/#work"><span aria-hidden="true">← </span>{site.nav.allWork}</a>
+    {cv && <a href={cv.href}>{cv.label} <span aria-hidden="true">→</span></a>}
+  </nav>
+  <article class="case">
+    <header class="stack">
+      <EvidenceLine {...evidence(doc.meta.evidence)} />
+      <Title text={doc.title} cueWord={doc.meta.cueWord} />
+    </header>
+    <div class="case-lead">
+      <div class="case-lead-main">
+        {lead.map((name) => section(doc, name)).map((s) => s && <section class="stack"><h2 class="label">{s.name}</h2><Blocks text={s.text} live={live} /></section>)}
+      </div>
+      {part && <aside class="panel stack"><h2 class="label">{part.name}</h2><Blocks text={part.text} /></aside>}
+    </div>
+    {rest.map((s) => {
+      if (s.name === 'Why note') return <WhyNote>{plain(s.text)}</WhyNote>;
+      if (s.name === 'Screens') return <section class="stack"><h2 class="label">{s.name}</h2><Screens text={s.text} slug={slug} /></section>;
+      return <section class={s.name === 'Options' ? 'stack' : 'stack measure'}><h2 class="label">{s.name}</h2><Blocks text={s.text} live={live} /></section>;
+    })}
+  </article>
+  <nav class="foot-nav body">
+    <a href={next.meta.page}>{site.nav.nextCase}: {next.title} <span aria-hidden="true">→</span></a>
+    {site.contact.email && <a href={`mailto:${site.contact.email}`}>{site.nav.emailMe}</a>}
+  </nav>
+</Base>

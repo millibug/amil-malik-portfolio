@@ -1,0 +1,47 @@
+---
+import { screens } from '../lib/content';
+import site from '../../content/site.json';
+import shots from '../../content/screens.json';
+
+type Props = { text: string; slug: string };
+const { text, slug } = Astro.props;
+const images = (shots as Record<string, ({ src: string; crop: string; width: number; height: number } | null)[]>)[slug] ?? [];
+---
+<ol class="screens">
+  {screens(text).map((s, i) => {
+    const img = images[i];
+    return (
+      <li>
+        <figure>
+          {img ? (
+            <a class="well" href={img.src} data-full={img.src} data-alt={s.alt} aria-label={`${site.nav.fullScreen}: ${s.alt}`}>
+              <picture>
+                <source media="(max-width: 767px)" srcset={img.crop} />
+                <img src={img.src} alt={s.alt} width={img.width} height={img.height} loading="lazy" />
+              </picture>
+            </a>
+          ) : (
+            <div class="well well-empty" role="img" aria-label={s.alt}><span class="label">{site.nav.screenToCome}</span><span class="body-s">{s.alt}</span></div>
+          )}
+          <figcaption class="body-s"><strong>{i + 1}. {s.name}</strong> {s.note}</figcaption>
+        </figure>
+      </li>
+    );
+  })}
+</ol>
+<dialog class="lightbox" aria-label={site.nav.fullScreen}>
+  <form method="dialog"><button class="body-s">{site.nav.close}</button></form>
+  <div class="lightbox-scroll"><img alt="" /></div>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = box?.querySelector('img');
+  document.querySelectorAll<HTMLAnchorElement>('a[data-full]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!box || !img || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    img.src = a.dataset.full!; img.alt = a.dataset.alt!;
+    box.showModal();
+    box.querySelector('.lightbox-scroll')!.scrollTo(0, 0);
+  }));
+  box?.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+</script>

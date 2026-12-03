@@ -38,3 +38,13 @@ Storybook is built into the site at /design-system, noindex.
 
 ## Launch
 www.amiljmalik.com canonical; apex redirects to www. 301s from old Squarespace paths: /launchpad, /summariser, /summariser-1, /analyser, /decision-insights, /experience-futures, /data-driven-design, /things-im-building, /home, /home-1, /launchpad-1. Domain moves Squarespace → Cloudflare Registrar after the site is live.
+
+## Milestone 3: pages (prototype signed off 3 Dec 2026)
+- Flow for every milestone: prototype, Amil signs off, then build.
+- Demo invite and the Cue's "Try it yourself" link stay hidden until milestone 4 (`demoLive` in `content/site.json`).
+- Card title opens the case study. Cases 01 and 02 also get a "Live build" link.
+- Phones show a cropped detail of each screen; tap for the full screen.
+- Company brief: My read, Closest work, Three questions I'd ask, Where I'd start. Hidden from search; anyone with the link can open it. "Example Co" is fictional.
+- No menu. Case pages have "All work" and CV at the top, "Next case" and contact at the bottom.
+- Dark (Ink) theme throughout, no toggle.
+- CV and email links appear only once the web CV (`public/amil-malik-cv.pdf`) and a contact address are added.

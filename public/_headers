@@ -1,2 +1,7 @@
 /design-system/*
   X-Robots-Tag: noindex
+/for/*
+  X-Robots-Tag: noindex
+# Cloudflare preview and workers.dev addresses stay out of search
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
