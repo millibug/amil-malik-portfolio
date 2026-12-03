@@ -7,7 +7,7 @@ Amil Malik's portfolio and design system. Astro (static) + React islands, hosted
 - `content/`: all copy as Markdown/JSON. Copy edits happen here only.
 - `src/components/`: React components (Storybook stories beside them, from milestone 1).
 - `src/pages/`: Astro pages. Layout only, no copy.
-- `legacy/caseStudies.ts`: copy from the old Next.js scaffold (commit 8c2e259), to reuse in milestone 2.
+- `legacy/caseStudies.ts`: copy from the old Next.js scaffold (commit 8c2e259), to superseded by `content/` from milestone 2.
 
 ## Read first
 - `docs/decisions.md`: agreed positioning, page structure, animated Cue, demo, tracking, launch plan.
