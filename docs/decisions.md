@@ -48,3 +48,11 @@ www.amiljmalik.com canonical; apex redirects to www. 301s from old Squarespace p
 - No menu. Case pages have "All work" and CV at the top, "Next case" and contact at the bottom.
 - Dark (Ink) theme throughout, no toggle.
 - CV and email links appear only once the web CV (`public/amil-malik-cv.pdf`) and a contact address are added.
+
+## Hero animation (agreed 3 Dec 2026, prototype awaiting sign-off)
+- Replaces the earlier flood-then-clarity Cue. Hover "decision" for a moment: about 4s of noise across the whole page, a pause on "More data. More insight. No more clarity.", then five steps: Decision, Cues, Structure, Agents, Disclosure.
+- The Agents step splits the work: agents prepare (reduce the search, surface the cue), a person decides. The final screen leaves Approve and Refer unselected.
+- Laptop and desktop only. Phones keep the still headline.
+- Pause, step index, Close and Esc throughout. Reduced motion gets still frames.
+- Goes live together with the milestone 3 pages.
+- Prototype: https://claude.ai/artifact/LmUjzbH1zfA6XjuHbFYBWp
