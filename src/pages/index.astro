@@ -15,7 +15,7 @@ const sector = section(doc, 'Hero')!.text.split('\n').find((l) => !l.startsWith(
 const demo = section(doc, 'Demo invite')!;
 const work = section(doc, 'Work')!.text.split(/^### /m).filter((s) => s.trim()).map((chunk, i) => {
   const [title, ...lines] = chunk.trim().split('\n');
-  const entry = site.cases[i];
+  const entry = site.cases.find((c) => load(`work/${c.slug}`).title === title.trim())!;
   const page = load(`work/${entry.slug}`);
   const items = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
   const pick = (key: string) => items.find((l) => l.startsWith(`${key}: `))?.slice(key.length + 2);

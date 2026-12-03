@@ -5,7 +5,7 @@ import '../styles/pages.css';
 
 type Props = { title: string; description: string; og?: string; noindex?: boolean; jsonLd?: object };
 const { title, description, og = 'home', noindex = false, jsonLd } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site).href;
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
 const image = new URL(`/og/${og}.png`, Astro.site).href;
 ---
 <!doctype html>

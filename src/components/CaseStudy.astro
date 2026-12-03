@@ -22,7 +22,7 @@ const rest = doc.sections.filter((s) => !lead.includes(s.name) && s.name !== 'My
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Article', headline: doc.title, description: doc.meta.description,
   author: { '@type': 'Person', name: identity.name, jobTitle: identity.title, url: Astro.site?.href },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  mainEntityOfPage: new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href,
 };
 ---
 <Base title={doc.meta.title} description={doc.meta.description} og={slug} jsonLd={jsonLd}>
