@@ -292,7 +292,7 @@ button.shortcutsbtn:focus-visible{outline:2px solid var(--accent); outline-offse
   border:1px solid var(--border); border-radius:var(--radius-sm); padding:3px 7px; letter-spacing:.01em;
   display:inline-flex; text-decoration:none;
 }
-.idchip b{color:var(--fg); font-weight:600;}
+.idchip b{color:var(--fg); font-weight:600; margin-left:4px;}
 .idchip.idlink{cursor:pointer;}
 .idchip.idlink:hover{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
 .idchip.idlink:hover b{color:var(--accent);}
@@ -850,7 +850,7 @@ function consequenceFor(p){
   const keepName = masterSide === 'a' ? p.a : p.b;
   const dropName = masterSide === 'a' ? p.b : p.a;
   if(p.protected){
-    return '<b>'+p.a+'</b> is safeguarded because of: ' + p.protectedReason.replace(/\.$/,'').toLowerCase() + '. Merge, delete and bulk actions stay blocked until someone overrides it.';
+    return '<b>'+p.a+'</b> is safeguarded: ' + p.protectedReason.charAt(0).toLowerCase() + p.protectedReason.slice(1).replace(/\.$/,'') + '. Merge, delete and bulk actions stay blocked until someone overrides it.';
   }
   if(p.tier === 'High'){
     return 'Approving would merge <b>'+dropName+'</b> into <b>'+keepName+'</b>. This can’t be fully undone, so it’s routed to the account owner rather than auto-approved. <span class="arrow">→</span> Escalate, or override if you’re confident.';
