@@ -16,5 +16,11 @@ Amil Malik's portfolio and design system. Astro (static) + React islands, hosted
 - Work on a branch; Amil signs off with "publish", then merge to `main` (live).
 - Every link Amil shares carries `?src=`.
 
+## SEO
+- Every page: own title and description (written as the decision it answers), canonical on https://www.amiljmalik.com, generated preview image (Ink theme, its cue word).
+- Person structured data on home (name, Lead Product Designer, LinkedIn, GitHub, topics); case studies get Article data and a plain-English summary up top.
+- noindex: /for/* briefs, preview and workers.dev addresses. Sitemap, robots.txt and llms.txt generated at build.
+- Alt text on every screenshot. Fonts self-hosted. Old Squarespace URLs get 301 redirects at launch.
+
 ## Milestones
 0 accounts and hosting · 1 tokens, Storybook, components · 2 copy · 3 pages · 4 demo · 5 tracking · 6 launch, redirects, domain · 7 after launch
