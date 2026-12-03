@@ -1,5 +1,5 @@
-node_modules
-.next
-out
-.env*
-.DS_Store
+node_modules/
+dist/
+.astro/
+.wrangler/
+src/styles/tokens.css
