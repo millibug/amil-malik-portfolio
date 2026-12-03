@@ -35,7 +35,7 @@ I ran synthetic Cognitive Task Analysis interviews, with Claude playing each rea
 | The headline animation on phones | Phones don't need it. |
 
 ## What AI did
-I set the direction, made the calls and signed off each step. Claude researched, sketched, drafted this copy from my notes and wrote the code. [CONFIRM 4]
+I set the direction, made the calls and signed off each step. Claude researched, sketched, drafted this copy from my notes and wrote the code.
 
 ## How it's made
 A static site built with Astro and hosted on Cloudflare. Design tokens and components live in a Storybook [design system]. Changes go to a preview first, and nothing goes live until I say "publish".

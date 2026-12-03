@@ -22,7 +22,7 @@ A working concept with its own design system, researched and built in about 3.5 
 
 ## My part
 - **Role:** sole designer
-- **Team:** me, using my design thinking harness and Claude Code [CONFIRM 2]
+- **Team:** me, using my design thinking harness and Claude Code
 - **What I decided:** what the analyst must judge, how evidence appears, and what the AI may change
 
 ## Screens

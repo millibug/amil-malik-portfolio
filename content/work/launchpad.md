@@ -37,7 +37,7 @@ I set the UX vision with the Head of Product. I ran discovery workshops, sketche
    - Alt: Launchpad pipeline with open task counts and the add task form
 
 ## The expert cue
-An experienced underwriter checks how a submission compares with similar risks first. Someone newer reads it top to bottom and gets there later. [CONFIRM 3]
+An experienced underwriter checks how a submission compares with similar risks first. Someone newer reads it top to bottom and gets there later.
 
 ## Options
 | Chose | Dropped | Why |

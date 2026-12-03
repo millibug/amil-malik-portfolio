@@ -48,7 +48,7 @@ One record carries live pipeline and the other doesn't. Merge them the wrong way
 A wrong merge can move someone's pipeline to the wrong owner.
 
 ## What didn't work
-The feedback on my first version was that it needed more finish in the visual and interaction detail. [CONFIRM 1]
+The feedback on my first version was that it needed more finish in the visual and interaction detail.
 
 ## What I'd ask you
 - How often does a pair need the account owner's own knowledge? Is any of it already on record?
