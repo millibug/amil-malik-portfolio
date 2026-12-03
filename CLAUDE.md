@@ -9,6 +9,10 @@ Amil Malik's portfolio and design system. Astro (static) + React islands, hosted
 - `src/pages/`: Astro pages. Layout only, no copy.
 - `legacy/caseStudies.ts`: copy from the old Next.js scaffold (commit 8c2e259), to reuse in milestone 2.
 
+## Read first
+- `docs/decisions.md`: agreed positioning, page structure, animated Cue, demo, tracking, launch plan.
+- Design system reference: https://claude.ai/artifact/8dSB47YKrGnWXcSCftMMqp (tokens here are the master copy).
+
 ## Rules
 - British English. No em dashes. Plain, short sentences. Real numbers only; never invent facts.
 - Brand: black, white, grey; violet only for the cue mark, Why notes and links. One cue word per screen.
@@ -23,4 +27,4 @@ Amil Malik's portfolio and design system. Astro (static) + React islands, hosted
 - Alt text on every screenshot. Fonts self-hosted. Old Squarespace URLs get 301 redirects at launch.
 
 ## Milestones
-0 accounts and hosting · 1 tokens, Storybook, components · 2 copy · 3 pages · 4 demo · 5 tracking · 6 launch, redirects, domain · 7 after launch
+0 accounts and hosting · 1 tokens, Storybook, components (incl. animated Cue) · 2 copy · 3 pages · 4 demo · 5 tracking · 6 launch, redirects, domain · 7 after launch
