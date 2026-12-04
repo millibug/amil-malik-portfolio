@@ -1,23 +1,90 @@
 ---
-import '../styles/tokens.css';
-import '../styles/base.css';
+import Base from '../layouts/Base.astro';
+import { FitStrip } from '../components/FitStrip';
+import { AnimatedCue } from '../components/AnimatedCue';
+import { CaseCard } from '../components/CaseCard';
+import { load, section, blocks, evidence, inline } from '../lib/content';
+import { cv } from '../lib/cv';
+import site from '../../content/site.json';
+import identity from '../../content/identity.json';
+import cue from '../../content/cue.json';
+import shots from '../../content/screens.json';
+
+const doc = load('home');
+const sector = section(doc, 'Hero')!.text.split('\n').find((l) => !l.startsWith('#'))!;
+const demo = section(doc, 'Demo invite')!;
+const work = section(doc, 'Work')!.text.split(/^### /m).filter((s) => s.trim()).map((chunk, i) => {
+  const [title, ...lines] = chunk.trim().split('\n');
+  const entry = site.cases.find((c) => load(`work/${c.slug}`).title === title.trim())!;
+  const page = load(`work/${entry.slug}`);
+  const items = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
+  const pick = (key: string) => items.find((l) => l.startsWith(`${key}: `))?.slice(key.length + 2);
+  const ev = evidence(lines.find((l) => l.startsWith('['))!);
+  const shot = (shots as Record<string, ({ card?: string } | null)[]>)[entry.slug]?.find((s) => s?.card)?.card;
+  const alt = page.sections.find((s) => s.name === 'Screens')?.text.match(/Alt: (.+)/)?.[1] ?? title;
+  return {
+    evidence: { ...ev, outcome: pick('Outcome') }, title, cueWord: page.meta.cueWord, chose: pick('Chose'), dropped: pick('Dropped'),
+    href: page.meta.page, image: shot ? { src: shot, alt } : undefined,
+    placeholder: shot ? undefined : site.nav.screenToCome,
+    links: [{ label: site.nav.readCase, href: page.meta.page }, ...(entry.live ? [{ label: site.nav.liveBuild, href: entry.live }] : [])],
+  };
+});
+const moreSection = section(doc, 'More work')!;
+const more = moreSection.text.split('\n').filter((l) => l.startsWith('- ')).map((l, i) => {
+  const [, name, text] = l.slice(2).match(/^\*\*(.+?)\.\*\* (.+)$/)!;
+  return { name, text, href: load(`work/${['insight-analysis', 'wordings'][i]}`).meta.page };
+});
+const things = section(doc, 'Things I\'m building')!;
+const how = section(doc, 'How I built this')!;
+const touch = section(doc, 'Get in touch')!;
+const intro = blocks(touch.text).filter((b) => b.type === 'p');
+const links = [
+  ...(site.contact.email ? [{ label: 'Email', href: `mailto:${site.contact.email}` }] : []),
+  { label: 'LinkedIn', href: site.contact.linkedin },
+  { label: 'GitHub', href: site.contact.github },
+  ...(cv ? [{ label: cv.label, href: cv.href }] : []),
+];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Person', name: identity.name, jobTitle: identity.title, url: Astro.site?.href,
+  address: { '@type': 'PostalAddress', addressLocality: identity.location }, sameAs: [site.contact.linkedin, site.contact.github], knowsAbout: site.knowsAbout,
+};
 ---
-<html lang="en-GB" data-theme="ink">
-  <head>
-    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Amil Malik · Lead Product Designer</title>
-    <style>
-      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-sans); display: flex; align-items: center; padding: var(--space-6); box-sizing: border-box; }
-      .cue-word { background: linear-gradient(transparent 60%, var(--cue-mark) 60%); padding: 0 2px; }
-      .label { color: var(--text-muted); text-transform: uppercase; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p class="label">[ Milestone 0 ] Test page</p>
-      <h1 class="display-l" style="margin: var(--space-3) 0">I design for the <span class="cue-word">decision</span>, not the screen.</h1>
-      <p class="body" style="color: var(--text-secondary)">If you can read this on a Cloudflare address, hosting works.</p>
-    </main>
-  </body>
-</html>
+<Base title={doc.meta.title} description={doc.meta.description} jsonLd={jsonLd}>
+  <FitStrip {...identity} cv={cv} />
+  <div class="hero">
+    <AnimatedCue client:media="(min-width: 768px) and (hover: hover) and (pointer: fine)" headline={identity.headline} cueWord={identity.cueWord} name={identity.name} title={identity.title} cv={cv} content={cue} />
+    <p class="body hero-sector">{sector}</p>
+  </div>
+  {site.demoLive && (
+    <section class="panel stack">
+      <h2 class="title">{demo.text.match(/^### (.+)$/m)?.[1]}</h2>
+      <p class="body">{demo.text.split('\n')[1]}</p>
+      <p class="link-row body"><a href="/demo">{demo.text.match(/^- (.+)$/m)?.[1]}</a><a href="#work">Skip to the work</a></p>
+    </section>
+  )}
+  <section id="work" class="stack">
+    <h2 class="label">{site.nav.work}</h2>
+    <div class="cards">{work.map((card) => <CaseCard {...card} />)}</div>
+  </section>
+  <div class="pair">
+    <section class="panel stack">
+      <h2 class="label">{moreSection.name}</h2>
+      <ul class="more">{more.map((m) => <li><a class="title" href={m.href}>{m.name}</a><p class="body-s">{m.text}</p></li>)}</ul>
+    </section>
+    <section class="panel stack">
+      <h2 class="label">{things.name}</h2>
+      <p class="body">{things.text}</p>
+      <a class="body link-block" href="/things-im-building">{site.nav.seeThem} <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+  <section class="panel stack">
+    <h2 class="label">{how.name}</h2>
+    <p class="body" set:html={inline(how.text)} />
+    <a class="body link-block" href="/how-i-built-this">{how.name} <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="stack measure">
+    <h2 class="heading">{touch.name}</h2>
+    {intro.map((b) => <p class="body">{b.text}</p>)}
+    <p class="link-row body">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+  </section>
+</Base>

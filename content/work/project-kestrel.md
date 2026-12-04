@@ -1,6 +1,6 @@
 ---
 page: /case/project-kestrel
-prototype: "TBC in milestone 3: confirm the live Kestrel address"
+prototype: "https://kestrel-prototype.amiljmalik.workers.dev/"
 title: "Is this investment judgement sound? Project Kestrel case study"
 description: "A property underwriting workbench that asks the analyst for five judgements and keeps the rest one click away."
 cueWord: sound

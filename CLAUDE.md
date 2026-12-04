@@ -7,6 +7,7 @@ Amil Malik's portfolio and design system. Astro (static) + React islands, hosted
 - `content/`: all copy as Markdown/JSON. Copy edits happen here only.
 - `src/components/`: React components (Storybook stories beside them, from milestone 1).
 - `src/pages/`: Astro pages. Layout only, no copy.
+- `content/site.json`: site settings (contact, case order, button labels). `content/screens.json`: screenshots per case. `content/briefs/`: one file per company brief.
 - `legacy/caseStudies.ts`: copy from the old Next.js scaffold (commit 8c2e259), to superseded by `content/` from milestone 2.
 
 ## Read first
@@ -17,6 +18,7 @@ Amil Malik's portfolio and design system. Astro (static) + React islands, hosted
 - British English. No em dashes. Plain, short sentences. Real numbers only; never invent facts.
 - Brand: black, white, grey; violet only for the cue mark, Why notes and links. One cue word per screen.
 - Small edits, not rewrites. Change only what was asked.
+- Every milestone: build a low-fidelity prototype and get Amil's sign-off before building the real thing.
 - Work on a branch; Amil signs off with "publish", then merge to `main` (live).
 - Every link Amil shares carries `?src=`.
 

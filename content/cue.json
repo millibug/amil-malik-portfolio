@@ -1,10 +1,17 @@
 {
-  "groupLabel": "Headline. Focus it to see an example decision.",
-  "fragments": ["Approve or refer?", "Which account is the real one?", "Is this report current?", "14 tabs open", "22 fields to check", "Unread: 40-page PDF"],
-  "eyebrow": "[ One decision ]",
-  "question": "Approve or refer?",
-  "evidence": "The auditor doubts it can keep trading",
-  "evidenceCueWord": "doubts",
-  "line": "Everything else falls away. That's the job.",
-  "link": { "label": "Try it yourself (40 secs)", "href": "/demo" }
+  "start": "See where I add value · 45 sec",
+  "hint": "Keep still to play · Esc stops it",
+  "dialog": "Where I add value, in five short screens",
+  "fragments": ["14 tabs open", "AI summary ready", "Confidence 72%", "Page 31 of 40", "47 unread", "export_final_v7.xlsx", "12 new insights", "Risk score 61", "Is this report current?", "22 fields to check", "Anomaly detected", "Model suggests…", "New filing", "Policy v12", "Sync failed", "See 8 more", "Which account is real?", "KYC alert", "Due today", "Regenerate answer", "3 dashboards", "Another summary", "Trend +4.2%", "Chart updated", "Copilot drafted a reply", "Duplicate record?"],
+  "screens": [
+    { "headline": "You added AI. Your users got more to read.", "line": "More data. No more clarity." },
+    { "headline": "Only 3 of 17 steps need judgement.", "line": "The rest are routine: checks, data entry, handoffs. The value sits in those 3." },
+    { "headline": "I design around those 3 decisions.", "line": "Reading a risk report: 3 hours → 15 minutes.", "source": "Insight Analysis App, Convex" },
+    { "headline": "I organise the team around them too.", "line": "People in the loop where judgement matters. When they disagree, the system learns." },
+    { "headline": "Where I add value", "list": ["Find the steps that need judgement.", "Design the service around them.", "Organise people and AI so it keeps learning."] }
+  ],
+  "key": { "routine": "Routine step", "judgement": "Needs judgement", "ai": "Done by AI" },
+  "pages": "40 pages, one cue",
+  "cta": { "label": "See how I did it", "href": "/summariser" },
+  "controls": { "back": "Back", "next": "Next", "replay": "Replay", "pause": "Pause", "play": "Play", "close": "Close", "position": "Screen {n} of {total}" }
 }
