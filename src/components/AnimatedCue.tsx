@@ -151,7 +151,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
 
   /** What each screen does to the picture. Returns the ms of movement before its words appear. */
   const pictures: (() => number)[] = [
-    () => { band.style.opacity = '1'; noise.style.opacity = '0.4'; world.style.transform = 'none'; world.style.opacity = '0'; pages.style.opacity = '0'; return 600; },
+    () => { band.style.opacity = '1'; noise.style.opacity = '0.55'; world.style.transform = 'none'; world.style.opacity = '0'; pages.style.opacity = '0'; return 600; },
     () => {
       band.style.opacity = '0'; noise.style.opacity = '0'; world.style.transform = 'none'; world.style.opacity = '1'; pages.style.opacity = '0';
       MA('.lane').forEach((l) => l.setAttribute('opacity', '1'));

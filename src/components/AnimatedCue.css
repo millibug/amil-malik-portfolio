@@ -48,10 +48,11 @@ html.story-open { overflow: hidden; }
 .story-pages.gone i.cue { opacity: 1; background: var(--text); }
 .story-pages span { position: absolute; left: 0; top: 50px; font-size: 16px; color: var(--text-secondary); white-space: nowrap; opacity: 0; transition: opacity 0.6s; }
 .story-pages.gone span { opacity: 1; }
-.story-band { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
-.story-band::before, .story-band::after { content: ''; position: absolute; left: -2000px; right: -2000px; background: var(--bg); }
-.story-band::before { top: -2000px; height: 2310px; }
-.story-band::after { top: 690px; bottom: -2000px; }
+.story-band { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+/* Soft fades, not hard edges: the noise recedes behind the words and the controls. */
+.story-band::before, .story-band::after { content: ''; position: absolute; left: -2000px; right: -2000px; }
+.story-band::before { top: -2000px; height: 2420px; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 2310px, rgb(11 11 12 / 0.8) 2350px, rgb(11 11 12 / 0) 2420px); }
+.story-band::after { top: 620px; bottom: -2000px; background: linear-gradient(to top, var(--bg) 0, var(--bg) calc(100% - 90px), rgb(11 11 12 / 0) 100%); }
 
 .story-text { position: absolute; left: 120px; top: 150px; width: 760px; transition: opacity 0.5s ease; }
 .story-text.hidden { opacity: 0; }
