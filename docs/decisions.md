@@ -57,3 +57,14 @@ www.amiljmalik.com canonical; apex redirects to www. 301s from old Squarespace p
 - Goes live together with the milestone 3 pages.
 - Prototype: https://claude.ai/artifact/LmUjzbH1zfA6XjuHbFYBWp
 - Example decision (3 Dec 2026): "Go ahead with this company, or look closer?" so it covers lending, insurance, investment, wealth and funds, not only underwriting. Step 1 adds "Lenders, insurers, investors and wealth managers all make this call." All five steps stay (about 40s, stated up front). The milestone 4 demo should use the same example.
+
+## Hero animation, final story (signed off 4 Dec 2026)
+Replaces the five-step version above. Reader-paced, five screens, built for readability and accessibility:
+1. "You added AI. Your users got more to read." The page goes black, noise fades in.
+2. "Only 3 of 17 steps need judgement." Noise settles into a service map with a key: routine step, needs judgement, done by AI.
+3. "I design around those 3 decisions." Zoom 2.5x into one decision; 40 pages to one cue. Real result: 3 hours to 15 minutes (Insight Analysis App, Convex).
+4. "I organise the team around them too." Dots regroup into one team per decision; people in the loop; overrides feed back.
+5. "Where I add value": find the steps that need judgement; design the service around them; organise people and AI so it keeps learning. Button to the Insight Analysis case.
+- Pace: 375 ms a word (BBC subtitle guidance, 160 wpm) plus 1.5 s, from when the words are on screen. About 50 s untouched.
+- Controls: Back, Pause, Next/Replay (44 px), arrows, Space, Esc. Focus trapped while open, returned on close. Words announced per screen; noise and drawings hidden from screen readers.
+- Start: visible "See where I add value · 45 sec" link under the headline, plus hover on "decision". Desktop only. Reduced motion: no zoom, words still get full reading time.

@@ -1,53 +1,17 @@
 {
-  "label": "Play a 40-second animation of how I work",
-  "hint": "Keep still to play · about 40 seconds · Esc stops it",
-  "fragments": ["14 tabs open", "AI summary ready", "Confidence 72%", "Page 31 of 40", "47 unread", "export_final_v7.xlsx", "12 new insights", "Risk score 61", "Is this report current?", "22 fields to check", "Anomaly detected", "Model suggests…", "New filing", "Policy v12", "Sync failed", "See 8 more", "Which account is real?", "KYC alert", "Due today", "Regenerate answer", "▁▃▅▂▇▆", "3 dashboards", "Another summary", "@you thoughts?", "Trend +4.2%", "Unread: 40-page PDF", "Chart updated", "Sentiment: mixed", "Copilot drafted a reply", "Duplicate record?", "Score changed", "▇▅▆▂▃▁"],
-  "pause": "More data. More insight. No more clarity.",
-  "controls": { "pause": "Pause", "play": "Play", "replay": "Replay", "close": "Close  Esc", "dialog": "How I work, in five steps" },
-  "steps": ["Decision", "Cues", "Structure", "Agents", "Disclosure"],
-  "decision": {
-    "lead": "First, name the decision.",
-    "question": "Go ahead with this company, or look closer?",
-    "who": "Lenders, insurers, investors and wealth managers all make this call.",
-    "tasks": ["Receive", "Verify", "Judge the risk", "Record"],
-    "hard": 2,
-    "note": "Every dot is something asking for attention."
-  },
-  "cues": {
-    "lead": "Find what an expert notices that a novice misses.",
-    "method": "Cognitive Task Analysis · 4 cues from 22 fields",
-    "items": ["The auditor *doubts* it can keep trading", "A director changed last month", "Accounts were filed late", "Identity matches the register"]
-  },
-  "structure": {
-    "lead": "Simplify, then give it a shape.",
-    "columns": [
-      { "question": "Who are they?", "answer": "Identity holds.", "evidence": 14 },
-      { "question": "Can they keep paying?", "answer": "In doubt.", "evidence": 34, "key": true },
-      { "question": "What has changed?", "answer": "New director.", "evidence": 20 }
-    ],
-    "note": "Each dot is evidence, one layer down. The rest fell away."
-  },
-  "agents": {
-    "lead": "AI prepares. A person decides.",
-    "agentLabel": "Agents prepare",
-    "agentTasks": [["Match the register", "Reduce the search"], ["Find the auditor’s line in 40 pages", "Surface the cue"], ["Flag the new director", "Surface the cue"]],
-    "line": "Agents stop *here*",
-    "humanLabel": "A person decides",
-    "humanTasks": ["Is the doubt serious enough to matter?", "Go ahead, or look closer?"]
-  },
-  "disclosure": {
-    "lead": "Show what was found. Leave the call open.",
-    "question": "Go ahead, or look closer?",
-    "evidence": [["The auditor *doubts* it can keep trading", "Found by agent · page 31"], ["A director changed last month", "Flagged by agent"]],
-    "layers": [
-      ["Why this matters", "When an auditor doubts a company can keep trading, it is one of the clearest signs it may not last. Lenders, insurers and investors all look for it first."],
-      ["Check the source", "Auditor’s report, page 31: “a material uncertainty exists that may cast significant doubt on the company’s ability to continue as a going concern.” Opens the file at that line."],
-      ["All 22 fields", "Every field is still here, one layer down: registered name, company number, incorporation date, industry code, directors, filing history and 16 more."]
-    ],
-    "yourCall": "Your call",
-    "choices": ["Go ahead", "Look closer"],
-    "saved": "Your call: {choice}. Saved with the evidence you saw.",
-    "fictional": "Fictional example",
-    "realWork": { "label": "See it in real work", "href": "/summariser" }
-  }
+  "start": "See where I add value · 45 sec",
+  "hint": "Keep still to play · Esc stops it",
+  "dialog": "Where I add value, in five short screens",
+  "fragments": ["14 tabs open", "AI summary ready", "Confidence 72%", "Page 31 of 40", "47 unread", "export_final_v7.xlsx", "12 new insights", "Risk score 61", "Is this report current?", "22 fields to check", "Anomaly detected", "Model suggests…", "New filing", "Policy v12", "Sync failed", "See 8 more", "Which account is real?", "KYC alert", "Due today", "Regenerate answer", "3 dashboards", "Another summary", "Trend +4.2%", "Chart updated", "Copilot drafted a reply", "Duplicate record?"],
+  "screens": [
+    { "headline": "You added AI. Your users got more to read.", "line": "More data. No more clarity." },
+    { "headline": "Only 3 of 17 steps need judgement.", "line": "The rest are routine: checks, data entry, handoffs. The value sits in those 3." },
+    { "headline": "I design around those 3 decisions.", "line": "Reading a risk report: 3 hours → 15 minutes.", "source": "Insight Analysis App, Convex" },
+    { "headline": "I organise the team around them too.", "line": "People in the loop where judgement matters. When they disagree, the system learns." },
+    { "headline": "Where I add value", "list": ["Find the steps that need judgement.", "Design the service around them.", "Organise people and AI so it keeps learning."] }
+  ],
+  "key": { "routine": "Routine step", "judgement": "Needs judgement", "ai": "Done by AI" },
+  "pages": "40 pages, one cue",
+  "cta": { "label": "See how I did it", "href": "/summariser" },
+  "controls": { "back": "Back", "next": "Next", "replay": "Replay", "pause": "Pause", "play": "Play", "close": "Close", "position": "Screen {n} of {total}" }
 }
