@@ -6,5 +6,8 @@
   "sector": "AI decision tools for regulated finance",
   "location": "London",
   "availability": "Available now",
-  "cv": { "label": "Download CV", "href": "/amil-malik-cv.pdf" }
+  "cv": {
+    "label": "CV",
+    "href": "/cv"
+  }
 }

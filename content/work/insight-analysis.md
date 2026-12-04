@@ -25,6 +25,14 @@ Insurers pay for long engineering reports about the things they cover. Underwrit
 
 I ran the design thinking workshops, brought in a Cognitive Task Analysis specialist from the University of Bath, and led onboarding design and user testing.
 
+## Screens
+1. **The workup.** A summary for each risk area, with the references behind it and what was left out.
+   - Alt: Insight Analysis App workup of a submission, with a risk summary and ranked references
+2. **Signals with reasons.** Every flagged signal carries its reasoning, from news and filings beyond the submission.
+   - Alt: Insight Analysis App alternative views, with sources ranked by relevance
+3. **Checked against outside data.** External filings and S&P data are cross-checked against the client's own submission.
+   - Alt: Insight Analysis App S&P metrics chart beside the source document
+
 ## The expert cue
 A signal is only useful if you can open the passage behind it. Underwriters would not act on what they could not check.
 

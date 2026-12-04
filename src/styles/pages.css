@@ -79,3 +79,36 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .case-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-12); }
 }
+
+/* CV: reads on screen in the Ink theme, prints as a plain two-page document. */
+.cv { display: grid; gap: var(--space-6); max-width: 760px; }
+.cv-head { display: grid; gap: var(--space-2); }
+.cv-head h1 { margin: 0; }
+.cv-links a { color: var(--text); }
+.cv-section { display: grid; gap: var(--space-3); border-top: 1px solid var(--rule); padding-top: var(--space-4); }
+.cv-section h2 { margin: 0; color: var(--text-secondary); text-transform: uppercase; }
+.cv-section h3 { margin: var(--space-3) 0 0; }
+.cv-section ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-1); }
+.cv-print { background: none; border: 1px solid var(--rule); border-radius: var(--radius-m); color: var(--text); padding: 8px 14px; min-height: 44px; cursor: pointer; }
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  :root, html { color-scheme: light !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .cv, .cv-head, .cv-section, .cv-section ul { display: block !important; }
+  .cv-head > * + *, .cv-section > * + * { margin-top: 4pt; }
+  .cv-section { margin-top: 10pt; }
+  .cv-section li + li { margin-top: 2pt; }
+  .cv-screen-only { display: none !important; }
+  .page { padding: 0 !important; max-width: none !important; }
+  .cv { max-width: none; gap: 10pt; font-size: 10.5pt; line-height: 1.4; color: #111; }
+  .cv * { color: #111 !important; }
+  .cv h1 { font-size: 22pt; line-height: 1.1; }
+  .cv .body, .cv li, .cv p { font-size: 10.5pt; line-height: 1.4; }
+  .cv .body-s { font-size: 9.5pt; }
+  .cv-section { border-top: 0.5pt solid #bbb; padding-top: 6pt; gap: 4pt; break-inside: auto; }
+  .cv-section h2 { font-size: 8.5pt; letter-spacing: 0.08em; color: #555 !important; }
+  .cv-section h3 { font-size: 10.5pt; margin-top: 6pt; break-after: avoid; }
+  .cv-section ul { gap: 2pt; }
+  .cv-section li { break-inside: avoid; }
+  .cv a { text-decoration: none; }
+}

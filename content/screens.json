@@ -1,53 +1,117 @@
 {
-  "duplicate-merges": [
-    {
-      "src": "/screens/duplicate-merges-1.webp",
-      "crop": "/screens/duplicate-merges-1-crop.webp",
-      "width": 1920,
-      "height": 1200,
-      "card": "/screens/duplicate-merges-1-card.webp"
-    },
-    {
-      "src": "/screens/duplicate-merges-2.webp",
-      "crop": "/screens/duplicate-merges-2-crop.webp",
-      "width": 1920,
-      "height": 1200
-    },
-    {
-      "src": "/screens/duplicate-merges-3.webp",
-      "crop": "/screens/duplicate-merges-3-crop.webp",
-      "width": 1920,
-      "height": 1200
-    }
-  ],
-  "project-kestrel": [
-    {
-      "src": "/screens/project-kestrel-1.webp",
-      "crop": "/screens/project-kestrel-1-crop.webp",
-      "width": 1920,
-      "height": 1200,
-      "card": "/screens/project-kestrel-1-card.webp"
-    },
-    {
-      "src": "/screens/project-kestrel-2.webp",
-      "crop": "/screens/project-kestrel-2-crop.webp",
-      "width": 1920,
-      "height": 1200
-    },
-    {
-      "src": "/screens/project-kestrel-3.webp",
-      "crop": "/screens/project-kestrel-3-crop.webp",
-      "width": 1920,
-      "height": 1200
-    },
-    {
-      "src": "/screens/project-kestrel-4.webp",
-      "crop": "/screens/project-kestrel-4-crop.webp",
-      "width": 1920,
-      "height": 1200
-    }
-  ],
-  "launchpad": [],
-  "insight-analysis": [],
-  "wordings": []
+ "duplicate-merges": [
+  {
+   "src": "/screens/duplicate-merges-1.webp",
+   "crop": "/screens/duplicate-merges-1-crop.webp",
+   "width": 1920,
+   "height": 1200,
+   "card": "/screens/duplicate-merges-1-card.webp"
+  },
+  {
+   "src": "/screens/duplicate-merges-2.webp",
+   "crop": "/screens/duplicate-merges-2-crop.webp",
+   "width": 1920,
+   "height": 1200
+  },
+  {
+   "src": "/screens/duplicate-merges-3.webp",
+   "crop": "/screens/duplicate-merges-3-crop.webp",
+   "width": 1920,
+   "height": 1200
+  }
+ ],
+ "project-kestrel": [
+  {
+   "src": "/screens/project-kestrel-1.webp",
+   "crop": "/screens/project-kestrel-1-crop.webp",
+   "width": 1920,
+   "height": 1200,
+   "card": "/screens/project-kestrel-1-card.webp"
+  },
+  {
+   "src": "/screens/project-kestrel-2.webp",
+   "crop": "/screens/project-kestrel-2-crop.webp",
+   "width": 1920,
+   "height": 1200
+  },
+  {
+   "src": "/screens/project-kestrel-3.webp",
+   "crop": "/screens/project-kestrel-3-crop.webp",
+   "width": 1920,
+   "height": 1200
+  },
+  {
+   "src": "/screens/project-kestrel-4.webp",
+   "crop": "/screens/project-kestrel-4-crop.webp",
+   "width": 1920,
+   "height": 1200
+  }
+ ],
+ "launchpad": [
+  {
+   "src": "/screens/launchpad-1.webp",
+   "crop": "/screens/launchpad-1-crop.webp",
+   "width": 1694,
+   "height": 1097,
+   "card": "/screens/launchpad-1-card.webp"
+  },
+  {
+   "src": "/screens/launchpad-2.webp",
+   "crop": "/screens/launchpad-2-crop.webp",
+   "width": 1694,
+   "height": 1097
+  },
+  {
+   "src": "/screens/launchpad-3.webp",
+   "crop": "/screens/launchpad-3-crop.webp",
+   "width": 1694,
+   "height": 1097
+  },
+  {
+   "src": "/screens/launchpad-4.webp",
+   "crop": "/screens/launchpad-4-crop.webp",
+   "width": 1600,
+   "height": 1002
+  }
+ ],
+ "insight-analysis": [
+  {
+   "src": "/screens/insight-analysis-1.webp",
+   "crop": "/screens/insight-analysis-1-crop.webp",
+   "width": 1694,
+   "height": 1097
+  },
+  {
+   "src": "/screens/insight-analysis-2.webp",
+   "crop": "/screens/insight-analysis-2-crop.webp",
+   "width": 1694,
+   "height": 1097
+  },
+  {
+   "src": "/screens/insight-analysis-3.webp",
+   "crop": "/screens/insight-analysis-3-crop.webp",
+   "width": 1694,
+   "height": 1097
+  }
+ ],
+ "wordings": [
+  {
+   "src": "/screens/wordings-1.webp",
+   "crop": "/screens/wordings-1-crop.webp",
+   "width": 1694,
+   "height": 1097
+  },
+  {
+   "src": "/screens/wordings-2.webp",
+   "crop": "/screens/wordings-2-crop.webp",
+   "width": 1694,
+   "height": 1097
+  },
+  {
+   "src": "/screens/wordings-3.webp",
+   "crop": "/screens/wordings-3-crop.webp",
+   "width": 1694,
+   "height": 1097
+  }
+ ]
 }
