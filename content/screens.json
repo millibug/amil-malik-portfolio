@@ -80,7 +80,8 @@
    "src": "/screens/insight-analysis-1.webp",
    "crop": "/screens/insight-analysis-1-crop.webp",
    "width": 1685,
-   "height": 1084
+   "height": 1084,
+   "card": "/screens/insight-analysis-1-card.webp"
   },
   {
    "src": "/screens/insight-analysis-2.webp",
@@ -100,7 +101,8 @@
    "src": "/screens/wordings-1.webp",
    "crop": "/screens/wordings-1-crop.webp",
    "width": 1685,
-   "height": 1084
+   "height": 1084,
+   "card": "/screens/wordings-1-card.webp"
   },
   {
    "src": "/screens/wordings-2.webp",

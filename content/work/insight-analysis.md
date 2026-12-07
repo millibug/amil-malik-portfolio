@@ -3,7 +3,7 @@ page: /summariser
 title: "Which lines in this report change the decision? Insight Analysis App"
 description: "Engineering report review cut from three hours to 15 minutes, with every signal checked and linked to its source."
 cueWord: change
-evidence: "Insurance underwriting · Shipped · Led a team"
+evidence: "[Case 01] Insurance underwriting · Shipped · Led a team"
 ---
 
 # Which lines in this report change the decision?

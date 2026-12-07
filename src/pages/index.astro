@@ -32,7 +32,7 @@ const work = section(doc, 'Work')!.text.split(/^### /m).filter((s) => s.trim()).
 const moreSection = section(doc, 'More work')!;
 const more = moreSection.text.split('\n').filter((l) => l.startsWith('- ')).map((l, i) => {
   const [, name, text] = l.slice(2).match(/^\*\*(.+?)\.\*\* (.+)$/)!;
-  return { name, text, href: load(`work/${['insight-analysis', 'wordings'][i]}`).meta.page };
+  return { name, text, href: load(`work/${site.more[i]}`).meta.page };
 });
 const things = section(doc, 'Things I\'m building')!;
 const how = section(doc, 'How I built this')!;

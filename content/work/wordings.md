@@ -3,7 +3,7 @@ page: /analyser
 title: "Which terms should we push back on? Wordings Analysis Tool"
 description: "Contract terms scored against an agreed library, so underwriters can see what to negotiate."
 cueWord: push
-evidence: "Insurance contracts · Shipped · Design lead"
+evidence: "[Case 03] Insurance contracts · Shipped · Design lead"
 ---
 
 # Which terms should we push back on?

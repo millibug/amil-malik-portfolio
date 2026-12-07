@@ -4,7 +4,7 @@ prototype: /work/duplicate-resolution/
 title: "Which merges are safe to bulk-approve? Case study"
 description: "A duplicate account queue that only allows bulk approval when the evidence is strong enough."
 cueWord: safe
-evidence: "[Case 01] RevOps data · Built myself · 3 hrs"
+evidence: "Prototype · RevOps data · Built myself · 3 hrs"
 ---
 
 # Which merges are safe to bulk-approve?

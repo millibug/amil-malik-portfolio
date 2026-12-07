@@ -3,7 +3,7 @@ page: /launchpad
 title: "Can this risk be written today? Launchpad case study"
 description: "One underwriting workbench in place of five tools, designed around the call to write a risk."
 cueWord: today
-evidence: "[Case 03] Insurance underwriting · Shipped · Led a team"
+evidence: "[Case 02] Insurance underwriting · Shipped · Led a team"
 ---
 
 # Can this risk be written today?
