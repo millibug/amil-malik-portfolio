@@ -74,7 +74,7 @@ export function AnimatedCue({ headline, cueWord, name, title, cv, content, sub, 
             <div className="story-band" aria-hidden="true" />
             <div className="story-strip"><span className="body">{name} · {title}</span>{cv && <a className="label" href={cv.href}>{cv.label}</a>}</div>
             <div className="story-text" aria-live="polite" />
-            <a className="story-cta" href={content.cta.href}>{content.cta.label}{'\u00a0'}<span aria-hidden="true">→</span></a>
+            <a className="story-cta" data-track="cue_cta" href={content.cta.href}>{content.cta.label}{'\u00a0'}<span aria-hidden="true">→</span></a>
             <button type="button" className="story-close">{c.close}</button>
             <div className="story-controls">
               <span className="story-progress" aria-hidden="true">{content.screens.map((_, i) => <i key={i} />)}</span>
@@ -214,6 +214,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
   };
   const go = (n: number) => {
     stop(); beat = n;
+    (window as any).track?.('cue_screen', { screen: n + 1 });
     text.classList.add('hidden'); text.innerHTML = ''; cta.classList.remove('shown');
     const move = pictures[n]();
     [...progress.children].forEach((e, i) => e.classList.toggle('done', i <= n));
@@ -238,6 +239,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
     if (phase !== 'idle' || !armed) return;
     opener = document.activeElement as HTMLElement | null;
     hint?.classList.remove('on');
+    (window as any).track?.('cue_played', { via: byKey ? 'button' : 'hover' });
     set('noise'); noise.style.opacity = '1'; noise.innerHTML = ''; frags = [];
     const vw = window.innerWidth, vh = window.innerHeight, count = Math.round(NOISE_N * Math.min(1.6, (vw * vh) / (STAGE_W * STAGE_H)));
     const t0 = performance.now(); let made = 0;
@@ -269,6 +271,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
     go(0);
   };
   const shut = () => {
+    (window as any).track?.('cue_closed', { at_screen: beat + 1 });
     stop(); set('idle'); setPause(false);
     text.classList.add('hidden'); text.innerHTML = ''; cta.classList.remove('shown');
     band.style.opacity = '0'; pages.style.opacity = '0'; pages.classList.remove('gone'); noise.style.opacity = '0';
