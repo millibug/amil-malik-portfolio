@@ -2,6 +2,7 @@
 .animated-cue-headline { margin: 0; max-width: 16ch; font-family: var(--font-sans); font-weight: 500; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
 @media (min-width: 768px) { .animated-cue-headline { font-size: 56px; line-height: 60px; } }
 .animated-cue-trigger { cursor: default; border-radius: 2px; }
+.animated-cue-sub { margin: 0; color: var(--text-secondary); }
 .animated-cue-hint { margin: 0; color: var(--text-muted); text-transform: uppercase; opacity: 0; transition: opacity 300ms ease; }
 .animated-cue-hint.on { opacity: 1; }
 .animated-cue-start { justify-self: start; min-height: 44px; padding: 10px 0; border: 0; background: none; color: var(--cue-text); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
@@ -35,10 +36,13 @@ html.story-open { overflow: hidden; }
 .story-map .dm, .story-map .fill-strong { fill: var(--text); transition: opacity 0.8s; }
 .story-map .fill { fill: var(--text-secondary); }
 .story-map .ring { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
-.story-map .key, .story-map .dlab { transition: opacity 0.8s; }
+.story-map .key, .story-map .dlab, .story-map .team { transition: opacity 0.8s; }
+.story-map .dm { transition: opacity 0.8s, transform 1.4s cubic-bezier(.45,0,.25,1); }
+.story-map .team .head { fill: var(--text); }
+.story-map .arc, .story-map marker { color: var(--text); }
 .story-map .dlab text { fill: var(--text); stroke: var(--bg); stroke-width: 8px; paint-order: stroke; stroke-linejoin: round; }
 .story-map text { font: 400 16px var(--font-sans); fill: var(--text-secondary); }
-.story-map .arc { fill: none; stroke: var(--text); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1.6s ease, opacity 0.6s; }
+.story-map .arc { fill: none; stroke: var(--text); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1.6s ease, opacity 0.6s; }
 .story-dots i { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--text); opacity: 0; transition: transform 1.4s cubic-bezier(.45,0,.25,1), opacity 0.9s ease; }
 .story-dots i.hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
 .story-dots.now i { transition: none; }

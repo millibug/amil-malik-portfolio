@@ -37,14 +37,14 @@ const jsonLd = {
     </header>
     <div class="case-lead">
       <div class="case-lead-main">
-        {lead.map((name) => section(doc, name)).map((s) => s && <section class="stack"><h2 class="label">{s.name}</h2><Blocks text={s.text} live={live} /></section>)}
+        {lead.map((name) => section(doc, name)).map((s) => s && <section class="stack"><h2 class="title">{s.name}</h2><Blocks text={s.text} live={live} /></section>)}
       </div>
-      {part && <aside class="panel stack"><h2 class="label">{part.name}</h2><Blocks text={part.text} /></aside>}
+      {part && <aside class="panel stack"><h2 class="title">{part.name}</h2><Blocks text={part.text} /></aside>}
     </div>
     {rest.map((s) => {
       if (s.name === 'Why note') return <WhyNote>{plain(s.text)}</WhyNote>;
-      if (s.name === 'Screens') return <section class="stack"><h2 class="label">{s.name}</h2><Screens text={s.text} slug={slug} /></section>;
-      return <section class={s.name === 'Options' ? 'stack' : 'stack measure'}><h2 class="label">{s.name}</h2><Blocks text={s.text} live={live} /></section>;
+      if (s.name === 'Screens') return <section class="stack"><h2 class="heading">{s.name}</h2><Screens text={s.text} slug={slug} /></section>;
+      return <section class={s.name === 'Options' ? 'stack' : 'stack measure'}><h2 class="heading">{s.name}</h2><Blocks text={s.text} live={live} /></section>;
     })}
   </article>
   <nav class="foot-nav body">

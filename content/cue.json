@@ -80,5 +80,17 @@
     "Is the risk acceptable?",
     "On what terms?",
     "Take them on?"
-  ]
+  ],
+  "team": {
+    "rows": [
+      "AI prepares",
+      "The decision",
+      "A person decides",
+      "Their team"
+    ],
+    "loop": [
+      "When they disagree,",
+      "the AI learns"
+    ]
+  }
 }
