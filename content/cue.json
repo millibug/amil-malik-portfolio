@@ -2,16 +2,83 @@
   "start": "See where I add value · 45 sec",
   "hint": "Keep still to play · Esc stops it",
   "dialog": "Where I add value, in five short screens",
-  "fragments": ["14 tabs open", "AI summary ready", "Confidence 72%", "Page 31 of 40", "47 unread", "export_final_v7.xlsx", "12 new insights", "Risk score 61", "Is this report current?", "22 fields to check", "Anomaly detected", "Model suggests…", "New filing", "Policy v12", "Sync failed", "See 8 more", "Which account is real?", "KYC alert", "Due today", "Regenerate answer", "3 dashboards", "Another summary", "Trend +4.2%", "Chart updated", "Copilot drafted a reply", "Duplicate record?"],
-  "screens": [
-    { "headline": "You added AI. Your users got more to read.", "line": "More data. No more clarity." },
-    { "headline": "Only 3 of 17 steps need judgement.", "line": "The rest are routine: checks, data entry, handoffs. The value sits in those 3." },
-    { "headline": "I design around those 3 decisions.", "line": "Reading a risk report: 3 hours → 15 minutes.", "source": "Insight Analysis App, Convex" },
-    { "headline": "I organise the team around them too.", "line": "People in the loop where judgement matters. When they disagree, the system learns." },
-    { "headline": "Where I add value", "list": ["Find the steps that need judgement.", "Design the service around them.", "Organise people and AI so it keeps learning."] }
+  "fragments": [
+    "14 tabs open",
+    "AI summary ready",
+    "Confidence 72%",
+    "Page 31 of 40",
+    "47 unread",
+    "export_final_v7.xlsx",
+    "12 new insights",
+    "Risk score 61",
+    "Is this report current?",
+    "22 fields to check",
+    "Anomaly detected",
+    "Model suggests…",
+    "New filing",
+    "Policy v12",
+    "Sync failed",
+    "See 8 more",
+    "Which account is real?",
+    "KYC alert",
+    "Due today",
+    "Regenerate answer",
+    "3 dashboards",
+    "Another summary",
+    "Trend +4.2%",
+    "Chart updated",
+    "Copilot drafted a reply",
+    "Duplicate record?"
   ],
-  "key": { "routine": "Routine step", "judgement": "Needs judgement", "ai": "Done by AI" },
+  "screens": [
+    {
+      "headline": "You added AI. Your users got more to read.",
+      "line": "More data. No more clarity."
+    },
+    {
+      "headline": "Taking on a business customer: 17 steps.",
+      "line": "Only 3 need someone’s judgement. The rest are routine checks, data entry and handoffs."
+    },
+    {
+      "headline": "I design around those 3 decisions.",
+      "line": "Reading a risk report: 3 hours → 15 minutes.",
+      "source": "Insight Analysis App, Convex"
+    },
+    {
+      "headline": "I organise the team around them too.",
+      "line": "People in the loop where judgement matters. When they disagree, the system learns."
+    },
+    {
+      "headline": "Where I add value",
+      "list": [
+        "Find the steps that need judgement.",
+        "Design the service around them.",
+        "Organise people and AI so it keeps learning."
+      ]
+    }
+  ],
+  "key": {
+    "routine": "Routine step",
+    "judgement": "Needs judgement",
+    "ai": "Done by AI"
+  },
   "pages": "40 pages, one cue",
-  "cta": { "label": "See how I did it", "href": "/summariser" },
-  "controls": { "back": "Back", "next": "Next", "replay": "Replay", "pause": "Pause", "play": "Play", "close": "Close", "position": "Screen {n} of {total}" }
+  "cta": {
+    "label": "See how I did it",
+    "href": "/summariser"
+  },
+  "controls": {
+    "back": "Back",
+    "next": "Next",
+    "replay": "Replay",
+    "pause": "Pause",
+    "play": "Play",
+    "close": "Close",
+    "position": "Screen {n} of {total}"
+  },
+  "decisions": [
+    "Is the risk acceptable?",
+    "On what terms?",
+    "Take them on?"
+  ]
 }

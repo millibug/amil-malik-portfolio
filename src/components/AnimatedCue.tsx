@@ -128,6 +128,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
     map.innerHTML = LANES.map((y) => `<line class="lane" x1="236" x2="1044" y1="${y}" y2="${y}" opacity="0"/>`).join('')
       + `<polyline class="path" points="${NODES.map((n) => `${n[0]},${n[1]}`).join(' ')}" stroke-dasharray="2400" stroke-dashoffset="2400" opacity="0"/>`
       + JUDGEMENT.map((i) => `<path class="dm" data-i="${i}" d="${diamond(NODES[i][0], NODES[i][1], 11)}" opacity="0"/>`).join('')
+      + `<g class="dlab" opacity="0">${JUDGEMENT.map((i, k) => `<text x="${NODES[i][0]}" y="${NODES[i][1] - 24}" text-anchor="middle">${esc(c.decisions[k])}</text>`).join('')}</g>`
       + `<g class="key" opacity="0"><circle cx="262" cy="640" r="5" class="fill"/><text x="276" y="646">${esc(k.routine)}</text><path d="${diamond(420, 640, 9)}" class="fill-strong"/><text x="440" y="646">${esc(k.judgement)}</text><circle cx="610" cy="640" r="5" class="ring"/><text x="624" y="646">${esc(k.ai)}</text></g>`
       + '<path class="arc" d="M688 486 C 560 610, 820 640, 760 520 C 730 470, 700 450, 688 445" opacity="0"/>';
   };
@@ -159,11 +160,11 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
       for (let i = NODES.length; i < DOTS; i++) put(i, NODES[i % 17][0], NODES[i % 17][1], 0, false, 0.3);
       const arc = M('.arc'); arc.setAttribute('opacity', '0'); arc.style.strokeDashoffset = '900';
       later(() => { const p = M('.path'); p.setAttribute('opacity', '0.8'); p.style.strokeDashoffset = '0'; }, 1200);
-      later(() => { MA('.dm').forEach((d) => d.setAttribute('opacity', '1')); M('.key').setAttribute('opacity', '1'); }, 2600);
+      later(() => { MA('.dm').forEach((d) => d.setAttribute('opacity', '1')); M('.key').setAttribute('opacity', '1'); M('.dlab').setAttribute('opacity', '1'); }, 2600);
       return 3200;
     },
     () => {
-      M('.key').setAttribute('opacity', '0');
+      M('.key').setAttribute('opacity', '0'); M('.dlab').setAttribute('opacity', '0');
       world.style.transform = ZOOM; world.style.opacity = '1'; band.style.opacity = '1';
       NODES.forEach((n, i) => put(i, n[0], n[1], JUDGEMENT.includes(i) ? 0 : 0.15, n[2] === AI_LANE));
       const arc = M('.arc'); arc.setAttribute('opacity', '0'); arc.style.strokeDashoffset = '900';
@@ -176,7 +177,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
     },
     () => {
       pages.style.opacity = '0'; band.style.opacity = '0'; world.style.transform = 'none'; world.style.opacity = '1';
-      MA('.lane').forEach((l) => l.setAttribute('opacity', '0')); M('.path').setAttribute('opacity', '0'); M('.key').setAttribute('opacity', '0');
+      MA('.lane').forEach((l) => l.setAttribute('opacity', '0')); M('.path').setAttribute('opacity', '0'); M('.key').setAttribute('opacity', '0'); M('.dlab').setAttribute('opacity', '0');
       MA('.dm').forEach((d) => d.setAttribute('opacity', '1'));
       JUDGEMENT.forEach((d, k) => {
         const [x, y] = NODES[d];
