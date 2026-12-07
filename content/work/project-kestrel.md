@@ -4,7 +4,7 @@ prototype: "https://kestrel-prototype.amiljmalik.workers.dev/"
 title: "Is this investment judgement sound? Project Kestrel case study"
 description: "A property underwriting workbench that asks the analyst for five judgements and keeps the rest one click away."
 cueWord: sound
-evidence: "[Case 02] Commercial property · Built myself · 3.5 hrs"
+evidence: "Prototype · Commercial property · Built myself · 3.5 hrs"
 ---
 
 # Is this investment judgement sound?

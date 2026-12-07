@@ -32,7 +32,7 @@ const work = section(doc, 'Work')!.text.split(/^### /m).filter((s) => s.trim()).
 const moreSection = section(doc, 'More work')!;
 const more = moreSection.text.split('\n').filter((l) => l.startsWith('- ')).map((l, i) => {
   const [, name, text] = l.slice(2).match(/^\*\*(.+?)\.\*\* (.+)$/)!;
-  return { name, text, href: load(`work/${['insight-analysis', 'wordings'][i]}`).meta.page };
+  return { name, text, href: load(`work/${site.more[i]}`).meta.page };
 });
 const things = section(doc, 'Things I\'m building')!;
 const how = section(doc, 'How I built this')!;
@@ -52,8 +52,7 @@ const jsonLd = {
 <Base title={doc.meta.title} description={doc.meta.description} jsonLd={jsonLd}>
   <FitStrip {...identity} cv={cv} />
   <div class="hero">
-    <AnimatedCue client:media="(min-width: 768px) and (hover: hover) and (pointer: fine)" headline={identity.headline} cueWord={identity.cueWord} name={identity.name} title={identity.title} cv={cv} content={cue} />
-    <p class="body hero-sector">{sector}</p>
+    <AnimatedCue client:media="(min-width: 768px) and (hover: hover) and (pointer: fine)" headline={identity.headline} cueWord={identity.cueWord} name={identity.name} title={identity.title} cv={cv} content={cue} sub={sector} />
   </div>
   {site.demoLive && (
     <section class="panel stack">
@@ -63,7 +62,7 @@ const jsonLd = {
     </section>
   )}
   <section id="work" class="stack">
-    <h2 class="label">{site.nav.work}</h2>
+    <h2 class="heading">{site.nav.work}</h2>
     <div class="cards">{work.map((card) => <CaseCard {...card} />)}</div>
   </section>
   <div class="pair">

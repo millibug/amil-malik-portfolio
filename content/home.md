@@ -18,23 +18,22 @@ Two rounds, same kind of call. One on a classic screen, one designed around the 
 
 ## Work
 
-### Which merges are safe to bulk-approve?
-[Case 01] RevOps data · Built myself · 3 hrs
-- Chose: gate bulk approval on confidence
-- Dropped: risk tier alone
-
-### Is this investment judgement sound?
-[Case 02] Commercial property · Built myself · 3.5 hrs
-- Chose: five judgements for a person to make
-- Dropped: a list of everything to review
+### Which lines in this report change the decision?
+[Case 01] Insurance underwriting · Shipped · Led a team
+- Outcome: report review from 3 hrs to 15 min
 
 ### Can this risk be written today?
-[Case 03] Insurance underwriting · Shipped · Led a team
+[Case 02] Insurance underwriting · Shipped · Led a team
 - Outcome: 5 tools → 1 workbench
 
+### Which terms should we push back on?
+[Case 03] Insurance contracts · Shipped · Design lead
+- Chose: three versions of each term
+- Dropped: one "right" term
+
 ## More work
-- **Insight Analysis App.** Report review cut from 3 hours to 15 minutes. 2026 National AI Awards finalist.
-- **Wordings Analysis Tool.** Scores incoming contract terms against an agreed library. Live with Convex underwriters.
+- **Duplicate merge queue.** A review queue for RevOps data that I designed and built myself in 3 hours.
+- **Project Kestrel.** A commercial property investment review that I designed and built myself in 3.5 hours.
 
 ## Things I'm building
 Ready in 3, a design thinking harness and a later-life admin product.

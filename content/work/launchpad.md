@@ -3,7 +3,7 @@ page: /launchpad
 title: "Can this risk be written today? Launchpad case study"
 description: "One underwriting workbench in place of five tools, designed around the call to write a risk."
 cueWord: today
-evidence: "[Case 03] Insurance underwriting · Shipped · Led a team"
+evidence: "[Case 02] Insurance underwriting · Shipped · Led a team"
 ---
 
 # Can this risk be written today?
@@ -34,7 +34,7 @@ I set the UX vision with the Head of Product. I ran discovery workshops, sketche
 3. **Summary.** A clear order of information in place of every field at once.
    - Alt: Launchpad summary view
 4. **Tasks.** A count of open tasks on each pipeline row, so the table stays easy to scan.
-   - Alt: Launchpad pipeline with open task counts and the add task form
+   - Alt: Launchpad pipeline with an open task count on each row
 
 ## The expert cue
 An experienced underwriter checks how a submission compares with similar risks first. Someone newer reads it top to bottom and gets there later.

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
+import { load, inline } from '../lib/content';
+import site from '../../content/site.json';
+
+const doc = load('cv');
+const approved = doc.meta.status === 'approved';
+const links = [
+  site.contact.email && { label: site.contact.email, href: `mailto:${site.contact.email}` },
+  { label: 'amiljmalik.com', href: 'https://www.amiljmalik.com' },
+  { label: 'LinkedIn', href: site.contact.linkedin },
+  { label: 'GitHub', href: site.contact.github },
+].filter(Boolean) as { label: string; href: string }[];
+---
+<Base title={doc.meta.title} description={doc.meta.description} noindex={!approved}>
+  <nav class="top-nav body-s cv-screen-only">
+    <a href="/"><span aria-hidden="true">← </span>{site.nav.allWork}</a>
+    <span class="cv-actions"><a class="cv-print body-s" href="/Amil-Malik-CV.pdf" download>Download PDF</a><button type="button" class="cv-print body-s" onclick="window.print()">Print</button></span>
+  </nav>
+  <article class="cv">
+    <header class="cv-head">
+      <h1 class="display-l">{doc.title}</h1>
+      {doc.intro.map((p) => <p class="body" set:html={inline(p)} />)}
+      <p class="body-s cv-links">{links.map((l, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={l.href}>{l.label}</a></>)}</p>
+    </header>
+    {doc.sections.map((s) => <section class="cv-section"><h2 class="heading">{s.name}</h2><Blocks text={s.text} /></section>)}
+  </article>
+</Base>

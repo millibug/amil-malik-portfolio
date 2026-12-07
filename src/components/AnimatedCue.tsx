@@ -30,12 +30,14 @@ export type AnimatedCueProps = {
   name: string; title: string;
   cv?: { label: string; href: string };
   content: typeof cueContent;
+  /** One line under the headline, before the start link. */
+  sub?: string;
   /** Storybook: open straight on a screen (1 to 5), paused, with no noise. */
   preview?: number;
   reducedMotion?: boolean;
 };
 
-export function AnimatedCue({ headline, cueWord, name, title, cv, content, preview, reducedMotion }: AnimatedCueProps) {
+export function AnimatedCue({ headline, cueWord, name, title, cv, content, sub, preview, reducedMotion }: AnimatedCueProps) {
   const desktop = useMedia(DESKTOP);
   const systemReduced = useMedia(REDUCED);
   const reduced = reducedMotion ?? systemReduced;
@@ -51,7 +53,7 @@ export function AnimatedCue({ headline, cueWord, name, title, cv, content, previ
 
   const at = headline.indexOf(cueWord);
   if (!desktop || at < 0) {
-    return <div className="animated-cue"><h1 className="animated-cue-headline">{withCue(headline, cueWord)}</h1></div>;
+    return <div className="animated-cue"><h1 className="animated-cue-headline">{withCue(headline, cueWord)}</h1>{sub && <p className="body animated-cue-sub">{sub}</p>}</div>;
   }
   return (
     <div className="animated-cue">
@@ -60,8 +62,9 @@ export function AnimatedCue({ headline, cueWord, name, title, cv, content, previ
         <span ref={trigger} className="cue-word cue-highlight animated-cue-trigger">{cueWord}</span>
         {headline.slice(at + cueWord.length)}
       </h1>
-      <p className="label animated-cue-hint" aria-hidden="true">{content.hint}</p>
+      {sub && <p className="body animated-cue-sub">{sub}</p>}
       <button ref={start} type="button" className="body animated-cue-start"><span aria-hidden="true">▶</span> {content.start}</button>
+      <p className="label animated-cue-hint" aria-hidden="true">{content.hint}</p>
       {typeof document !== 'undefined' && createPortal(
         <div ref={root} className="story" role="dialog" aria-modal="true" aria-label={content.dialog} aria-hidden="true" data-phase="idle">
           <div className="story-noise" aria-hidden="true" />
@@ -71,7 +74,7 @@ export function AnimatedCue({ headline, cueWord, name, title, cv, content, previ
             <div className="story-band" aria-hidden="true" />
             <div className="story-strip"><span className="body">{name} · {title}</span>{cv && <a className="label" href={cv.href}>{cv.label}</a>}</div>
             <div className="story-text" aria-live="polite" />
-            <a className="story-cta" href={content.cta.href}>{content.cta.label} <span aria-hidden="true">→</span></a>
+            <a className="story-cta" href={content.cta.href}>{content.cta.label}{'\u00a0'}<span aria-hidden="true">→</span></a>
             <button type="button" className="story-close">{c.close}</button>
             <div className="story-controls">
               <span className="story-progress" aria-hidden="true">{content.screens.map((_, i) => <i key={i} />)}</span>
@@ -121,6 +124,7 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
   // The service map, in 1280x800 stage pixels: 17 steps across 5 lanes, 3 of them judgement calls.
   const LANES = [330, 390, 450, 510, 570], SEQ = [0, 1, 2, 4, 3, 2, 1, 4, 3, 2, 1, 4, 3, 1, 2, 1, 0];
   const NODES = SEQ.map((l, i) => [256 + i * 48, LANES[l], l] as const), JUDGEMENT = [5, 9, 13], KEY = 9, AI_LANE = 3;
+  const COLS = [400, 640, 880], TEAM_ROWS = [420, 480, 540, 600];
   const ZOOM = 'translate(820px,470px) scale(2.5) translate(-688px,-450px)';
   const diamond = (x: number, y: number, r: number) => `M${x} ${y - r} L${x + r} ${y} L${x} ${y + r} L${x - r} ${y}Z`;
   const drawMap = () => {
@@ -128,8 +132,13 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
     map.innerHTML = LANES.map((y) => `<line class="lane" x1="236" x2="1044" y1="${y}" y2="${y}" opacity="0"/>`).join('')
       + `<polyline class="path" points="${NODES.map((n) => `${n[0]},${n[1]}`).join(' ')}" stroke-dasharray="2400" stroke-dashoffset="2400" opacity="0"/>`
       + JUDGEMENT.map((i) => `<path class="dm" data-i="${i}" d="${diamond(NODES[i][0], NODES[i][1], 11)}" opacity="0"/>`).join('')
+      + `<g class="dlab" opacity="0">${JUDGEMENT.map((i, k) => `<text x="${NODES[i][0]}" y="${NODES[i][1] - 24}" text-anchor="middle">${esc(c.decisions[k])}</text>`).join('')}</g>`
       + `<g class="key" opacity="0"><circle cx="262" cy="640" r="5" class="fill"/><text x="276" y="646">${esc(k.routine)}</text><path d="${diamond(420, 640, 9)}" class="fill-strong"/><text x="440" y="646">${esc(k.judgement)}</text><circle cx="610" cy="640" r="5" class="ring"/><text x="624" y="646">${esc(k.ai)}</text></g>`
-      + '<path class="arc" d="M688 486 C 560 610, 820 640, 760 520 C 730 470, 700 450, 688 445" opacity="0"/>';
+      + '<defs><marker id="story-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker></defs>'
+      + `<g class="team" opacity="0">${c.team.rows.map((r, i) => `<text x="120" y="${TEAM_ROWS[i] + 6}">${esc(r)}</text>`).join('')}`
+      + `${COLS.map((x, k) => `<text class="head" x="${x}" y="${TEAM_ROWS[0] - 40}" text-anchor="middle">${esc(c.decisions[k])}</text>`).join('')}`
+      + `<text x="${COLS[2] + 96}" y="${TEAM_ROWS[1] - 2}">${esc(c.team.loop[0])}</text><text x="${COLS[2] + 96}" y="${TEAM_ROWS[1] + 20}">${esc(c.team.loop[1])}</text></g>`
+      + `<path class="arc" marker-end="url(#story-arrow)" d="M${COLS[2] + 14} ${TEAM_ROWS[2]} C ${COLS[2] + 86} ${TEAM_ROWS[2]}, ${COLS[2] + 86} ${TEAM_ROWS[0]}, ${COLS[2] + 16} ${TEAM_ROWS[0]}" opacity="0"/>`;
   };
   drawMap();
   const M = (s: string) => map.querySelector(s) as SVGElement;
@@ -157,16 +166,16 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
       MA('.lane').forEach((l) => l.setAttribute('opacity', '1'));
       NODES.forEach((n, i) => put(i, n[0], n[1], JUDGEMENT.includes(i) ? 0 : n[2] === AI_LANE ? 1 : 0.8, n[2] === AI_LANE));
       for (let i = NODES.length; i < DOTS; i++) put(i, NODES[i % 17][0], NODES[i % 17][1], 0, false, 0.3);
-      const arc = M('.arc'); arc.setAttribute('opacity', '0'); arc.style.strokeDashoffset = '900';
+      const arc = M('.arc'); arc.setAttribute('opacity', '0'); arc.style.strokeDashoffset = '900'; M('.team').setAttribute('opacity', '0'); MA('.dm').forEach((d) => { d.style.transform = ''; });
       later(() => { const p = M('.path'); p.setAttribute('opacity', '0.8'); p.style.strokeDashoffset = '0'; }, 1200);
-      later(() => { MA('.dm').forEach((d) => d.setAttribute('opacity', '1')); M('.key').setAttribute('opacity', '1'); }, 2600);
+      later(() => { MA('.dm').forEach((d) => d.setAttribute('opacity', '1')); M('.key').setAttribute('opacity', '1'); M('.dlab').setAttribute('opacity', '1'); }, 2600);
       return 3200;
     },
     () => {
-      M('.key').setAttribute('opacity', '0');
+      M('.key').setAttribute('opacity', '0'); M('.dlab').setAttribute('opacity', '0');
       world.style.transform = ZOOM; world.style.opacity = '1'; band.style.opacity = '1';
       NODES.forEach((n, i) => put(i, n[0], n[1], JUDGEMENT.includes(i) ? 0 : 0.15, n[2] === AI_LANE));
-      const arc = M('.arc'); arc.setAttribute('opacity', '0'); arc.style.strokeDashoffset = '900';
+      const arc = M('.arc'); arc.setAttribute('opacity', '0'); arc.style.strokeDashoffset = '900'; M('.team').setAttribute('opacity', '0'); MA('.dm').forEach((d) => { d.style.transform = ''; });
       MA('.lane,.path').forEach((e) => e.setAttribute('opacity', '0.12'));
       MA('.dm').forEach((d) => d.setAttribute('opacity', Number(d.dataset.i) === KEY ? '1' : '0.3'));
       pages.classList.remove('gone'); pages.style.opacity = '0';
@@ -176,18 +185,20 @@ function run(trigger: HTMLElement, startBtn: HTMLButtonElement, root: HTMLDivEle
     },
     () => {
       pages.style.opacity = '0'; band.style.opacity = '0'; world.style.transform = 'none'; world.style.opacity = '1';
-      MA('.lane').forEach((l) => l.setAttribute('opacity', '0')); M('.path').setAttribute('opacity', '0'); M('.key').setAttribute('opacity', '0');
-      MA('.dm').forEach((d) => d.setAttribute('opacity', '1'));
-      JUDGEMENT.forEach((d, k) => {
-        const [x, y] = NODES[d];
-        put(agents[k], x, y - 60, 1, true);
+      MA('.lane').forEach((l) => l.setAttribute('opacity', '0')); M('.path').setAttribute('opacity', '0'); M('.key').setAttribute('opacity', '0'); M('.dlab').setAttribute('opacity', '0');
+      MA('.dm').forEach((d) => { const [x, y] = NODES[Number(d.dataset.i)], k = JUDGEMENT.indexOf(Number(d.dataset.i)); d.style.transform = `translate(${COLS[k] - x}px,${TEAM_ROWS[1] - y}px)`; d.setAttribute('opacity', '1'); });
+      JUDGEMENT.forEach((_, k) => {
+        const x = COLS[k];
+        put(agents[k], x, TEAM_ROWS[0], 1, true);
         const team = people.slice(k * per, (k + 1) * per);
-        team.forEach((p, j) => put(p, x + (j - (team.length - 1) / 2) * 26, y + 60, j === Math.floor(team.length / 2) ? 1 : 0.55));
+        put(team[0], x, TEAM_ROWS[2], 1);
+        team.slice(1).forEach((p, j, a) => put(p, x + (j - (a.length - 1) / 2) * 26, TEAM_ROWS[3], 0.55));
       });
+      later(() => M('.team').setAttribute('opacity', '1'), 1400);
       later(() => { const a = M('.arc'); a.setAttribute('opacity', '0.9'); a.style.strokeDashoffset = '0'; }, 1900);
       return 3400;
     },
-    () => { world.style.opacity = '0.35'; M('.arc').setAttribute('opacity', '0.3'); return 900; },
+    () => { world.style.opacity = '0.35'; M('.team').setAttribute('opacity', '0'); M('.arc').setAttribute('opacity', '0.3'); return 900; },
   ];
 
   const render = (s: (typeof c.screens)[number]) => {
