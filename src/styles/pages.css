@@ -113,3 +113,6 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .cv-section li { break-inside: avoid; }
   .cv a { text-decoration: none; }
 }
+
+/* A sketch-style graphic drawn at a larger type scale: show it smaller so its text matches the screens around it. */
+@media (min-width: 768px) { .screen-narrow .well { max-width: 640px; } }

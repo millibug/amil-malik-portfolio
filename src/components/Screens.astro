@@ -5,14 +5,14 @@ import shots from '../../content/screens.json';
 
 type Props = { text: string; slug: string };
 const { text, slug } = Astro.props;
-const images = (shots as Record<string, ({ src: string; crop: string; width: number; height: number } | null)[]>)[slug] ?? [];
+const images = (shots as Record<string, ({ src: string; crop: string; width: number; height: number; narrow?: boolean } | null)[]>)[slug] ?? [];
 ---
 <ol class="screens">
   {screens(text).map((s, i) => {
     const img = images[i];
     return (
       <li>
-        <figure>
+        <figure class={img?.narrow ? "screen-narrow" : undefined}>
           {img ? (
             <a class="well" href={img.src} data-full={img.src} data-alt={s.alt} aria-label={`${site.nav.fullScreen}: ${s.alt}`}>
               <picture>
