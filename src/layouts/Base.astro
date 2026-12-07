@@ -22,6 +22,7 @@ const image = new URL(`/og/${og}.png`, Astro.site).href;
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src="/track.js" defer></script>
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
