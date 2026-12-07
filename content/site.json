@@ -1,7 +1,7 @@
 {
   "demoLive": false,
   "nav": { "allWork": "All work", "nextCase": "Next case", "emailMe": "Email me", "readCase": "Read the case", "liveBuild": "Live build", "openLive": "Open the live build", "seeThem": "See them", "close": "Close", "fullScreen": "Open full screen", "screenToCome": "Screen to come", "work": "Work", "forCompany": "For" },
-  "contact": { "email": "", "linkedin": "https://www.linkedin.com/in/amiljmalik", "github": "https://github.com/millibug" },
+  "contact": { "email": "amiljmalik@gmail.com", "linkedin": "https://www.linkedin.com/in/amiljmalik", "github": "https://github.com/millibug" },
   "knowsAbout": ["Product design", "Cognitive Task Analysis", "AI decision tools", "Financial services"],
   "cases": [
     { "slug": "duplicate-merges", "live": "/work/duplicate-resolution/" },
