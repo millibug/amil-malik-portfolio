@@ -3,7 +3,7 @@ page: /cv
 title: "Amil Malik, Lead Product Designer: CV"
 description: "CV of Amil Malik, Lead Product Designer in London designing AI decision tools for regulated finance."
 cueWord: judgement
-status: draft
+status: approved
 ---
 
 # Amil Malik

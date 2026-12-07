@@ -16,7 +16,7 @@ const links = [
 <Base title={doc.meta.title} description={doc.meta.description} noindex={!approved}>
   <nav class="top-nav body-s cv-screen-only">
     <a href="/"><span aria-hidden="true">← </span>{site.nav.allWork}</a>
-    <button type="button" class="cv-print body-s" onclick="window.print()">Print or save as PDF</button>
+    <span class="cv-actions"><a class="cv-print body-s" href="/Amil-Malik-CV.pdf" download>Download PDF</a><button type="button" class="cv-print body-s" onclick="window.print()">Print</button></span>
   </nav>
   <article class="cv">
     <header class="cv-head">
