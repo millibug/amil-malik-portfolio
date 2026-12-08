@@ -53,7 +53,7 @@ export function AnimatedCue({ headline, cueWord, name, title, cv, content, sub, 
 
   const at = headline.indexOf(cueWord);
   if (!desktop || at < 0) {
-    return <div className="animated-cue"><h1 className="animated-cue-headline">{withCue(headline, cueWord)}</h1>{sub && <p className="body animated-cue-sub">{sub}</p>}</div>;
+    return <div className="animated-cue"><h1 className="animated-cue-headline">{withCue(headline, cueWord)}</h1>{sub && <p className="lead animated-cue-sub">{sub}</p>}</div>;
   }
   return (
     <div className="animated-cue">
@@ -62,7 +62,7 @@ export function AnimatedCue({ headline, cueWord, name, title, cv, content, sub, 
         <span ref={trigger} className="cue-word cue-highlight animated-cue-trigger">{cueWord}</span>
         {headline.slice(at + cueWord.length)}
       </h1>
-      {sub && <p className="body animated-cue-sub">{sub}</p>}
+      {sub && <p className="lead animated-cue-sub">{sub}</p>}
       <button ref={start} type="button" className="body animated-cue-start"><span aria-hidden="true">▶</span> {content.start}</button>
       <p className="label animated-cue-hint" aria-hidden="true">{content.hint}</p>
       {typeof document !== 'undefined' && createPortal(

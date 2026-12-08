@@ -12,7 +12,9 @@
     "fullScreen": "Open full screen",
     "screenToCome": "Screen to come",
     "work": "Work",
-    "forCompany": "For"
+    "forCompany": "For",
+    "onThisPage": "On this page",
+    "jumpTo": "Jump to a section"
   },
   "contact": {
     "email": "amiljmalik@gmail.com",
@@ -47,5 +49,10 @@
   "more": [
     "duplicate-merges",
     "project-kestrel"
-  ]
+  ],
+  "labels": {
+    "work": "Shipped at Convex",
+    "more": "Prototypes I built myself",
+    "touch": "London · Available now"
+  }
 }

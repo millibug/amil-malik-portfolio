@@ -1,14 +1,22 @@
-.case-card { position: relative; display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4); background: var(--surface); color: var(--text); border: 1px solid var(--rule); border-radius: var(--radius-l); }
+.case-card { position: relative; display: grid; gap: var(--space-4); align-content: start; padding: var(--space-6); background: var(--surface); color: var(--text); border: 1px solid var(--rule); border-radius: var(--radius-l); }
 .case-card h3, .case-card p { margin: 0; }
 .case-card h3 a { color: inherit; text-decoration: none; }
 .case-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-l); }
 .case-card h3 a:focus-visible { outline: none; }
 .case-card h3 a:focus-visible::after { outline: 2px solid var(--cue); outline-offset: 2px; }
 .case-card:has(h3 a):hover { border-color: var(--text-muted); }
-.case-card-well { padding: var(--space-2); background: var(--surface-sunken); border-radius: var(--radius-s); }
-.case-card-well img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--radius-s); }
+.case-card .evidence-facts span { white-space: nowrap; }
+.case-card-result { display: grid; gap: var(--space-1); align-content: start; border-top: 1px solid var(--rule); padding-top: var(--space-3); }
+.case-card-result:empty { display: none; }
+.case-card-note { color: var(--text-secondary); }
+.case-card-chose { font-size: 20px; line-height: 32px; font-weight: 500; }
 .case-card-dropped { color: var(--text-muted); }
-@media (min-width: 768px) { .case-card { padding: var(--space-6); } }
+.case-card-well { padding: var(--space-2); background: var(--surface-sunken); border-radius: var(--radius-m); }
+.case-card-well img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--radius-s); }
 .case-card-empty { display: grid; place-items: center; aspect-ratio: 16 / 10; color: var(--text-muted); text-transform: uppercase; }
-.case-card .case-card-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); pointer-events: none; }
-.case-card-links a { pointer-events: auto; display: inline-block; padding: var(--space-3) 0; color: var(--cue-text); }
+.case-card .case-card-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); pointer-events: none; align-self: end; }
+.case-card-links a { pointer-events: auto; display: inline-block; padding: var(--space-3) 0 0; color: var(--cue-text); }
+/* In a row of cards, share rows across the cards so tags, titles, results, screens and links line up. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 960px) { .cards > .case-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-4); } }
+}

@@ -23,7 +23,7 @@ const work = section(doc, 'Work')!.text.split(/^### /m).filter((s) => s.trim()).
   const shot = (shots as Record<string, ({ card?: string } | null)[]>)[entry.slug]?.find((s) => s?.card)?.card;
   const alt = page.sections.find((s) => s.name === 'Screens')?.text.match(/Alt: (.+)/)?.[1] ?? title;
   return {
-    evidence: { ...ev, outcome: pick('Outcome') }, title, cueWord: page.meta.cueWord, chose: pick('Chose'), dropped: pick('Dropped'),
+    evidence: ev, result: (() => { const m = pick('Outcome')?.match(/^\*\*(.+?)\*\*\s*(.*)$/); return m ? { figure: m[1], note: m[2] } : undefined; })(), title, cueWord: page.meta.cueWord, chose: pick('Chose'), dropped: pick('Dropped'),
     href: page.meta.page, image: shot ? { src: shot, alt } : undefined,
     placeholder: shot ? undefined : site.nav.screenToCome,
     links: [{ label: site.nav.readCase, href: page.meta.page }, ...(entry.live ? [{ label: site.nav.liveBuild, href: entry.live }] : [])],
@@ -39,7 +39,7 @@ const how = section(doc, 'How I built this')!;
 const touch = section(doc, 'Get in touch')!;
 const intro = blocks(touch.text).filter((b) => b.type === 'p');
 const links = [
-  ...(site.contact.email ? [{ label: 'Email', href: `mailto:${site.contact.email}` }] : []),
+  ...(site.contact.email ? [{ label: site.nav.emailMe, href: `mailto:${site.contact.email}`, primary: true }] : []),
   { label: 'LinkedIn', href: site.contact.linkedin },
   { label: 'GitHub', href: site.contact.github },
   ...(cv ? [{ label: cv.label, href: cv.href }] : []),
@@ -61,29 +61,36 @@ const jsonLd = {
       <p class="link-row body"><a href="/demo">{demo.text.match(/^- (.+)$/m)?.[1]}</a><a href="#work">Skip to the work</a></p>
     </section>
   )}
-  <section id="work" class="stack">
+  <section id="work" class="sec">
+    <p class="label sec-num">{site.labels.work}</p>
     <h2 class="heading">{site.nav.work}</h2>
-    <div class="cards">{work.map((card) => <CaseCard {...card} />)}</div>
+    <div class="sec-body"><div class="cards">{work.map((card) => <CaseCard {...card} />)}</div></div>
   </section>
-  <div class="pair">
-    <section class="panel stack">
-      <h2 class="label">{moreSection.name}</h2>
-      <ul class="more">{more.map((m) => <li><a class="title" href={m.href}>{m.name}</a><p class="body-s">{m.text}</p></li>)}</ul>
-    </section>
-    <section class="panel stack">
-      <h2 class="label">{things.name}</h2>
-      <p class="body">{things.text}</p>
-      <a class="body link-block" href="/things-im-building">{site.nav.seeThem} <span aria-hidden="true">→</span></a>
-    </section>
-  </div>
-  <section class="panel stack">
-    <h2 class="label">{how.name}</h2>
-    <p class="body" set:html={inline(how.text)} />
-    <a class="body link-block" href="/how-i-built-this">{how.name} <span aria-hidden="true">→</span></a>
+  <section class="sec">
+    <p class="label sec-num">{site.labels.more}</p>
+    <h2 class="heading">{moreSection.name}</h2>
+    <div class="sec-body">
+      <ul class="more">{more.map((m) => <li><h3 class="title"><a href={m.href}>{m.name} <span aria-hidden="true">→</span></a></h3><p class="body">{m.text}</p></li>)}</ul>
+      <div class="pair">
+        <section class="panel stack">
+          <h3 class="title">{things.name}</h3>
+          <p class="body muted-body">{things.text}</p>
+          <a class="body-s link-block" href="/things-im-building">{site.nav.seeThem} <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="panel stack">
+          <h3 class="title">{how.name}</h3>
+          <p class="body muted-body" set:html={inline(how.text)} />
+          <a class="body-s link-block" href="/how-i-built-this">{how.name} <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+    </div>
   </section>
-  <section class="stack measure">
+  <section class="sec">
+    <p class="label sec-num">{site.labels.touch}</p>
     <h2 class="heading">{touch.name}</h2>
-    {intro.map((b) => <p class="body">{b.text}</p>)}
-    <p class="link-row body">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+    <div class="sec-body measure">
+      {intro.map((b) => <p class="body">{b.text}</p>)}
+      <p class="buttons body">{links.map((l) => <a class={'primary' in l ? 'button button-primary' : 'button'} href={l.href}>{l.label}</a>)}</p>
+    </div>
   </section>
 </Base>

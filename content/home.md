@@ -20,11 +20,11 @@ Two rounds, same kind of call. One on a classic screen, one designed around the 
 
 ### Which lines in this report change the decision?
 [Case 01] Insurance underwriting · Shipped · Led a team
-- Outcome: report review from 3 hrs to 15 min
+- Outcome: **3 hrs → 15 min** to review a risk report
 
 ### Can this risk be written today?
 [Case 02] Insurance underwriting · Shipped · Led a team
-- Outcome: 5 tools → 1 workbench
+- Outcome: **5 tools → 1** one workbench for underwriters
 
 ### Which terms should we push back on?
 [Case 03] Insurance contracts · Shipped · Design lead

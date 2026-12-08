@@ -12,9 +12,9 @@ evidence: "[Case 01] Insurance underwriting · Shipped · Led a team"
 Insurers pay for long engineering reports about the things they cover. Underwriters rarely had time to read them properly. This service pulls out the signals that matter and shows where each came from.
 
 ## Outcome
-- Review time fell from 3 hours to 15 minutes per report, measured from system logs
-- About 80 hours saved per underwriter per year
-- 90% more report insights reviewed
+- **3 hrs → 15 min** to review a report, measured from system logs
+- **~80 hrs** saved per underwriter per year
+- **90%** more report insights reviewed
 - About 1,000 sessions a month
 - Finalist, 2026 National AI Awards
 
