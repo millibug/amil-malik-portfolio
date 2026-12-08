@@ -5,7 +5,7 @@ import Screens from './Screens.astro';
 import { Title } from './Title';
 import { EvidenceLine } from './EvidenceLine';
 import { WhyNote } from './WhyNote';
-import { load, section, evidence, plain } from '../lib/content';
+import { load, section, evidence, plain, inline } from '../lib/content';
 import { cv } from '../lib/cv';
 import site from '../../content/site.json';
 import identity from '../../content/identity.json';
@@ -16,9 +16,29 @@ const doc = load(`work/${slug}`);
 const at = site.cases.findIndex((c) => c.slug === slug);
 const live = site.cases[at].live;
 const next = load(`work/${site.cases[(at + 1) % site.cases.length].slug}`);
-const lead = ['In plain English', 'The decision and the stakes', 'Outcome'];
+
+// The summary block: plain English and the decision side by side, the outcome under them.
+const intro = ['In plain English', 'The decision and the stakes'].map((n) => section(doc, n)).filter(Boolean) as { name: string; text: string }[];
+const outcome = section(doc, 'Outcome');
+const statLine = /^- \*\*(.+?)\*\* (.+)$/;
+const stats = (outcome?.text.split('\n') ?? []).map((l) => l.match(statLine)).filter(Boolean).slice(0, 3).map((m) => ({ figure: m![1], note: m![2] }));
+const outcomeRest = (outcome?.text.split('\n') ?? []).filter((l) => !statLine.test(l)).join('\n').trim();
+
+// My part: "**Role:** …" lines become labelled rows; anything else stays as text.
 const part = section(doc, 'My part');
-const rest = doc.sections.filter((s) => !lead.includes(s.name) && s.name !== 'My part');
+const rowLine = /^- \*\*(.+?):\*\* (.+)$/;
+const rows = (part?.text.split('\n') ?? []).map((l) => l.match(rowLine)).filter(Boolean).map((m) => ({ label: m![1], text: m![2].charAt(0).toUpperCase() + m![2].slice(1) }));
+const partRest = (part?.text.split('\n') ?? []).filter((l) => !rowLine.test(l)).join('\n').trim();
+
+// Numbered sections. A Why note belongs to the section before it.
+const skip = ['In plain English', 'The decision and the stakes', 'Outcome', 'My part'];
+const body: { name: string; text: string; id: string; why?: string }[] = [];
+for (const s of doc.sections.filter((s) => !skip.includes(s.name))) {
+  if (s.name === 'Why note' && body.length) { body[body.length - 1].why = plain(s.text); continue; }
+  body.push({ ...s, id: s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') });
+}
+const num = (i: number) => String(i + 1).padStart(2, '0');
+
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Article', headline: doc.title, description: doc.meta.description,
   author: { '@type': 'Person', name: identity.name, jobTitle: identity.title, url: Astro.site?.href },
@@ -35,20 +55,74 @@ const jsonLd = {
       <EvidenceLine {...evidence(doc.meta.evidence)} />
       <Title text={doc.title} cueWord={doc.meta.cueWord} />
     </header>
-    <div class="case-lead">
-      <div class="case-lead-main">
-        {lead.map((name) => section(doc, name)).map((s) => s && <section class="stack"><h2 class="title">{s.name}</h2><Blocks text={s.text} live={live} /></section>)}
+
+    <div class="case-summary">
+      <div class="panel summary-main">
+        <div class={intro.length > 1 ? 'summary-intro two' : 'summary-intro'}>
+          {intro.map((s) => <section class="summary-part"><h2 class="title">{s.name}</h2><div class="summary-text"><Blocks text={s.text} live={live} /></div></section>)}
+        </div>
+        {outcome && (
+          <section class="summary-outcome">
+            <h2 class="title">{outcome.name}</h2>
+            {stats.length > 0 && (
+              <ul class="stats">{stats.map((s) => <li><span class="stat">{s.figure}</span><span class="body-s">{s.note}</span></li>)}</ul>
+            )}
+            {outcomeRest && <div class="summary-text"><Blocks text={outcomeRest} live={live} /></div>}
+          </section>
+        )}
       </div>
-      {part && <aside class="panel stack"><h2 class="title">{part.name}</h2><Blocks text={part.text} /></aside>}
+      {part && (
+        <aside class="panel my-part">
+          <h2 class="title">{part.name}</h2>
+          {rows.length > 0 && <dl class="part-rows">{rows.map((r) => <div><dt class="label">{r.label}</dt><dd class="body" set:html={inline(r.text)} /></div>)}</dl>}
+          {partRest && <div class="part-text"><Blocks text={partRest} /></div>}
+        </aside>
+      )}
     </div>
-    {rest.map((s) => {
-      if (s.name === 'Why note') return <WhyNote>{plain(s.text)}</WhyNote>;
-      if (s.name === 'Screens') return <section class="stack"><h2 class="heading">{s.name}</h2><Screens text={s.text} slug={slug} /></section>;
-      return <section class={s.name === 'Options' ? 'stack' : 'stack measure'}><h2 class="heading">{s.name}</h2><Blocks text={s.text} live={live} /></section>;
-    })}
+
+    <details class="jump body-s">
+      <summary>{site.nav.jumpTo}</summary>
+      <ol>{body.map((s, i) => <li><a href={`#${s.id}`}>{num(i)} {s.name}</a></li>)}</ol>
+    </details>
+
+    <div class="case-body">
+      <nav class="rail body-s" aria-label={site.nav.onThisPage}>
+        <p class="label rail-label">{site.nav.onThisPage}</p>
+        <ol>{body.map((s, i) => <li><a href={`#${s.id}`}>{num(i)} {s.name}</a></li>)}</ol>
+      </nav>
+      <div class="case-sections">
+        {body.map((s, i) => (
+          <section id={s.id} class={['sec', s.name === 'Screens' || s.name === 'Options' ? '' : 'narrow', s.name === "What I'd ask you" ? 'ask' : ''].join(' ')}>
+            <p class="label sec-num">{num(i)}</p>
+            <h2 class="heading">{s.name}</h2>
+            <div class="sec-body">
+              {s.name === 'Screens' ? <Screens text={s.text} slug={slug} /> : s.name === "What I'd ask you" ? <div class="panel ask-card"><Blocks text={s.text} live={live} /></div> : <Blocks text={s.text} live={live} />}
+              {s.why && <WhyNote>{s.why}</WhyNote>}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
   </article>
   <nav class="foot-nav body">
     <a href={next.meta.page}>{site.nav.nextCase}: {next.title} <span aria-hidden="true">→</span></a>
     {site.contact.email && <a href={`mailto:${site.contact.email}`}>{site.nav.emailMe}</a>}
   </nav>
+  <script>
+    // Highlight the section being read in the On this page list.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.rail a')];
+    const secs = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean) as HTMLElement[];
+    const mark = (id: string) => links.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (secs.length && 'IntersectionObserver' in window) {
+      const seen = new Set<string>();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+        const first = secs.find((s) => seen.has(s.id));
+        if (first) mark(first.id);
+      }, { rootMargin: '-20% 0px -60% 0px' });
+      secs.forEach((s) => io.observe(s));
+      mark(secs[0].id);
+    }
+    document.querySelectorAll<HTMLAnchorElement>('.jump a').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+  </script>
 </Base>

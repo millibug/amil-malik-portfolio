@@ -15,9 +15,9 @@ An underwriter decides whether to insure something, and on what terms. At Convex
 The underwriter has to judge whether a submission deserves a closer look. While they gather the picture, the broker waits for a quote.
 
 ## Outcome
-- Five tools became one workbench
-- About 100 underwriters used it daily at launch
-- It is now used across underwriting by around 200 people, on platforms supporting about $4.2B in revenue
+- **5 → 1** Five tools became one workbench
+- **~200** people use it across underwriting, about 100 daily at launch
+- **~$4.2B** in revenue on the platforms it supports
 
 ## My part
 - **Role:** Design Lead, 2024 to 2026

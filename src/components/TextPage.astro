@@ -20,7 +20,7 @@ const doc = load(name);
       <Title text={doc.title} cueWord={doc.meta.cueWord} />
       {doc.intro.map((p) => <p class="body" set:html={inline(p)} />)}
     </header>
-    {doc.sections.map((s) => <section class="stack text-section"><h2 class="heading">{s.name}</h2><Blocks text={s.text} /></section>)}
+    <div class="case-sections">{doc.sections.map((s) => <section class="sec narrow"><h2 class="heading">{s.name}</h2><div class="sec-body"><Blocks text={s.text} /></div></section>)}</div>
   </article>
   {site.contact.email && <nav class="foot-nav body"><a href={`mailto:${site.contact.email}`}>{site.nav.emailMe}</a></nav>}
 </Base>
