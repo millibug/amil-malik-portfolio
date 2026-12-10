@@ -15,6 +15,19 @@ Live · readyin3.co.uk
 
 Turns GOV.UK advice into a checklist sized to your household.
 
+[Results]
+- **98%** answered the household questions in under 30 seconds. Two thirds took less than 15.
+- **236** people used it in the first 3½ weeks
+- **84** personalised checklists created
+- **10 of 10** ratings said it was useful
+
+Why: In an emergency, every extra decision is another reason to give up.
+
+**What didn't work:** Launch posts brought people in, but nothing kept them coming. Visits settled at about 56 a week, and almost none came from search.
+
+[Source] Site analytics · 17 Nov to 10 Dec 2026 · Bots excluded
+→ 84% on mobile · Reached through LinkedIn and Reddit · No paid promotion
+
 ## Design thinking harness
 Running · Private · Built in Claude Code
 

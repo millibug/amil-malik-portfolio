@@ -63,6 +63,12 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .page .part-text .body { color: var(--text-secondary); font-size: 14px; line-height: 22px; }
 .ask-card ul.body, .ask-card ol.body { font-size: 17px; }
 
+/* Results: one lead figure in a well, the supporting figures under it. */
+.results { display: grid; gap: var(--space-4); }
+.page .results-lead { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--surface-sunken); border-radius: var(--radius-m); }
+.page .results-rest { gap: var(--space-4); }
+.page .results-rest li { padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+
 /* On this page: a jump menu on smaller screens, a fixed side list on wide ones. */
 .case-body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .case-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); min-width: 0; }
