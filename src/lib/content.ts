@@ -26,7 +26,10 @@ export type Block =
   | { type: 'list'; items: string[] }
   | { type: 'h'; text: string }
   | { type: 'table'; head: string[]; rows: string[][] }
-  | { type: 'live' };
+  | { type: 'live' }
+  | { type: 'results'; stats: { figure: string; note: string }[] }
+  | { type: 'why'; text: string }
+  | { type: 'evidence'; line: string; outcome?: string };
 
 export function blocks(text: string): Block[] {
   const out: Block[] = [];
@@ -41,6 +44,22 @@ export function blocks(text: string): Block[] {
       }
       i--;
       out.push({ type: 'table', head: table[0], rows: table.slice(1) });
+    } else if (line === '[Results]') {
+      // "[Results]" then "- **98%** note" lines: the first is the lead figure, the rest sit under it.
+      const stats: { figure: string; note: string }[] = [];
+      for (i++; i < lines.length; i++) {
+        const m = lines[i].trim().match(/^- \*\*(.+?)\*\* (.+)$/);
+        if (!m) break;
+        stats.push({ figure: m[1], note: m[2] });
+      }
+      i--;
+      out.push({ type: 'results', stats });
+    } else if (line.startsWith('Why: ')) out.push({ type: 'why', text: line.slice(5) });
+    else if (/^\[[^\]]+\] /.test(line)) {
+      const next = lines[i + 1]?.trim();
+      const outcome = next?.startsWith('→ ') ? next.slice(2) : undefined;
+      if (outcome) i++;
+      out.push({ type: 'evidence', line, outcome });
     } else if (line.startsWith('- ')) {
       const last = out.at(-1);
       if (last?.type === 'list') last.items.push(line.slice(2)); else out.push({ type: 'list', items: [line.slice(2)] });
